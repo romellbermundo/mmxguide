@@ -364,6 +364,116 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
       '<rect width="28" height="31" fill="#0b172f"/><path fill="'+base+'" d="'+outline+'"/>' +
       '<path fill="#17213d" d="'+inset+'"/><path fill="'+accent+'" d="'+detail+'"/></svg>';
   }
+  // Each entry specifies a palette, half silhouette, inlay and visor.
+  // Mirror the two paths around x=14 so details stay crisp at 28 by 31.
+  const emblems = {
+    x2: {
+      'Wire Sponge': ['g','M14 4H9V9H6V4H2V14L5 17V24L14 28','M10 2H13V8H10ZM1 9H5V12H1ZM7 21H10V25H7Z',0],
+      'Wheel Gator': ['g','M14 7L9 3L8 8L3 5L5 13L1 19L6 26H14','M2 18H14V21H2ZM6 21L8 25L10 21Z',1],
+      'Bubble Crab': ['r','M14 9H9L7 14H5L7 7L3 2L1 12L5 21L3 26L14 23','M6 5L3 10L1 5ZM9 4H12V8H9ZM5 20H9L4 27Z',2],
+      'Flame Stag': ['o','M14 9H10L7 6V1L4 6L5 10L8 13L6 19L14 29','M1 3L6 8L5 12L1 9ZM9 2H11V9L8 7ZM11 20L14 22V27Z',3],
+      'Morph Moth': ['p','M14 8L9 10L2 4L1 15L6 19L3 26L11 24L14 28','M8 1L14 10L12 11ZM3 9L8 13L4 16ZM6 23L9 20L10 23Z',0],
+      'Magna Centipede': ['r','M14 5L9 7L3 3L5 10L1 13L5 17L2 22L9 24L14 28','M2 1L12 9L10 11ZM2 14H7L4 17ZM3 24L9 21L6 28Z',1],
+      'Crystal Snail': ['c','M14 2L4 8L2 19L9 26H14','M14 4L6 9L7 12L14 8ZM3 17L9 21L8 26ZM11 23L14 20V27Z',2],
+      'Overdrive Ostrich': ['b','M14 4L8 5L9 9L1 7L5 15L8 17L10 23L14 29','M1 2L12 9L10 11ZM5 18L14 19V28Z',3],
+      'Violen': ['p','M14 3L7 6L6 11L1 12V24L8 22L14 27','M1 3L7 9H2ZM3 15H6V20H3ZM9 21H14V24H9Z',0],
+      'Serges': ['y','M14 2L7 4L5 11L2 13L5 23L14 28','M8 6H14V9H8ZM2 21L10 18L14 20L8 24ZM10 25L14 29V23Z',1],
+      'Agile': ['b','M14 5H10L2 1L5 11L1 9L6 18L11 25L14 29','M2 5L12 10L9 12ZM4 22L12 19L10 23L2 27Z',2],
+      'Zero (optional)': ['r','M14 3L6 7L1 5L4 16L7 19L9 26L14 28','M14 4L10 8L14 12ZM2 11L7 14V19L3 17ZM10 22H14V25H10Z',3],
+      'Sigma': ['g','M14 3L8 5L4 12V21L1 26L10 24L14 28','M14 5L9 9L14 11ZM5 8L7 15L4 21ZM9 19L13 24L11 25Z',0],
+      'Sigma Virus': ['p','M14 1L10 7L3 4L6 12L1 16L7 21L4 28L14 24','M14 5L11 10L14 13ZM2 16L7 14V18ZM8 22L11 19L12 27Z',1],
+    },
+    x3: {
+      'Blizzard Buffalo': ['c','M14 5L9 8L3 7L1 2V13L5 18L4 24L14 28','M1 4L4 10L9 11L5 15L1 12ZM7 21H14V26H7ZM10 2H14V6H10Z',0],
+      'Toxic Seahorse': ['g','M14 4L9 2L10 7L4 5L7 11L3 13L8 20L7 24L14 29','M5 2L14 9L12 11ZM1 12L7 15L4 18ZM5 22L14 20V24Z',1],
+      'Tunnel Rhino': ['b','M14 1L10 9L5 7L2 15L6 21L8 26L14 28','M14 1L10 12H14ZM2 9L7 13L6 17L2 16ZM9 22H14V25H9Z',2],
+      'Volt Catfish': ['y','M14 4L7 7L4 13L2 19L7 25L14 27','M1 6L8 10L2 12L6 16L1 14ZM1 26L5 19H14V22H6ZM10 5L14 9V5Z',3],
+      'Crush Crawfish': ['r','M14 9L9 11L5 9L7 2L1 7V16L6 19L3 24L14 28','M7 1L4 7L6 10L10 5L8 12L3 13L2 7ZM4 21L11 23L6 26Z',0],
+      'Neon Tiger': ['o','M14 6L8 8L2 3L3 14L1 18L7 22L9 27H14','M3 6L9 10L5 12ZM1 15L8 18L3 20ZM8 20L11 21L10 28Z',1],
+      'Gravity Beetle': ['p','M14 2L11 1L11 8L5 5L7 11L2 15V24L10 27L14 23','M14 3L9 7L14 12ZM1 20L6 14L5 24ZM8 20L12 22L10 28Z',2],
+      'Blast Hornet': ['y','M14 6L9 9L1 4L3 16L1 21L9 20L14 29','M6 1L13 9H10ZM2 7L7 11L5 16ZM9 21H14V23H9ZM11 25H14V27H11Z',3],
+      'Bit': ['b','M14 3L5 9L2 19L8 24L14 28','M14 4L8 10H14ZM2 9L7 13L5 19L1 15ZM8 22L14 19V25Z',0],
+      'Byte': ['r','M14 6H9L7 3L1 8V22L6 26L14 24','M2 9H6V20H2ZM10 7H14V11H10ZM7 22L14 26V28H8Z',1],
+      'Vile MK-2': ['p','M14 3L6 6L4 11L1 12V19L5 20L8 26L14 28','M2 5L12 11H6ZM2 13H5V18H2ZM8 21H14V24H8Z',2],
+      'Dr. Doppler': ['c','M14 4L9 5L3 2L6 9L1 7L4 17L8 24L14 27','M1 4L9 9L7 13L4 11ZM11 6H14V10H11ZM4 23L12 19L14 22L8 26Z',3],
+      'Sigma': ['o','M14 3L8 6L7 11L2 9L4 18L1 25L14 28','M14 5L11 9L14 12ZM6 6L9 13L5 21ZM9 21L13 19L11 26Z',0],
+      'Kaiser Sigma': ['y','M14 6L9 2L7 9L1 3L3 17L1 22L7 26H14','M1 6L8 10L6 15L2 12ZM14 2L10 8L14 12ZM4 23L9 20L14 25V28Z',1],
+    },
+    x5: {
+      'Grizzly Slash': ['n','M14 5H10L6 2L2 4L3 10L1 19L7 26H14','M4 5H8V9H4ZM1 12L7 16L2 17ZM6 22L14 18V25Z',0],
+      'Duff McWhalen': ['b','M14 6L8 5L2 10L1 18L7 25L14 28','M2 17L9 20H14V24L5 22ZM14 1L8 3L13 6L14 10ZM1 11L6 8L4 14Z',1],
+      'Squid Adler': ['p','M14 1L6 8L5 17L2 23L6 27L9 23L14 28','M2 3L8 9L4 10L6 15L1 8ZM7 19L5 25L3 21ZM11 20H13V28H11Z',2],
+      'Izzy Glow': ['y','M14 5L10 9L2 6L1 17L7 22L14 27','M6 2L12 9L10 11ZM3 10L8 14L4 17ZM14 17L8 23L14 29Z',3],
+      'Dark Dizzy': ['p','M14 8L9 4L8 10L1 5V23L6 19L9 24L14 27','M2 9L7 13L3 17ZM9 20L12 21L10 27ZM12 7L14 3V10Z',0],
+      'The Skiver': ['c','M14 4L9 6L1 2L5 10L1 9L5 17L2 22L9 21L14 28','M1 4L11 10L6 11ZM2 12L7 15L5 18ZM9 19L14 22V26Z',1],
+      'Mattrex': ['r','M14 6L9 1L8 7L3 4L5 13L1 16L4 24L14 28','M14 1L10 10L14 8ZM2 17L14 20V22H5ZM6 22L9 27L10 22Z',2],
+      'Axle the Red': ['g','M14 2L10 6L4 4L5 10L1 15L6 20L5 26L14 24','M14 6L8 9L10 14L14 12ZM1 13L6 15L3 18ZM7 23L14 18V28Z',3],
+      'Dynamo': ['b','M14 5L8 2L6 9L1 6L5 18L10 26H14','M3 2L12 10L9 12ZM1 18L9 15L7 21ZM11 22H14V25H11Z',0],
+      'Shadow Devil': ['v','M14 4L6 8L3 15L1 26L7 23L9 28L14 25','M2 4L5 5L4 9L1 8ZM7 13L14 8V22L8 19Z',1],
+      'Rangda Bangda W': ['g','M14 2H7V7H2V24H10L14 28','M4 9H10V15H4ZM9 17L14 13V22ZM4 19H7V23H4Z',2],
+      'Zero / X': ['r','M14 4L7 6L2 1L5 12L1 16L5 22L14 28','M14 4L10 9L14 12ZM1 9L6 14L4 19ZM4 26L11 19L14 22L9 27Z',3],
+      'Sigma': ['v','M14 2L7 7L5 15L1 20L5 26L14 24','M1 5L8 9L6 17L2 12ZM14 5L11 9L14 12ZM6 20L12 23L9 26Z',0],
+    },
+    x6: {
+      'Commander Yammark': ['g','M14 4L10 9L1 3L3 13L8 16L1 19L3 25L11 21L14 29','M2 6L9 12L4 11ZM2 20L9 18L4 23ZM9 3L14 8V5Z',0],
+      'Ground Scaravich': ['n','M14 1L11 7L6 4L2 11L3 21L8 27H14','M14 3L9 10H14ZM1 13L6 11V20L2 18ZM5 24L12 19L10 26Z',1],
+      'Blaze Heatnix': ['r','M14 2L10 8L2 1L4 12L1 10L5 20L11 22L14 29','M2 4L10 11L5 13ZM1 15L8 18L6 21ZM11 19L14 16V25Z',2],
+      'Blizzard Wolfang': ['c','M14 7L8 8L2 2L3 17L9 21L14 29','M4 6L9 11L5 13ZM1 17L7 19L3 23ZM10 21L14 19V24Z',3],
+      'Rainy Turtloid': ['g','M14 3L6 5L1 12L3 23L10 27H14','M14 5L8 7L6 11L14 9ZM3 14L7 12V21H4ZM10 20H14V24H10Z',0],
+      'Metal Shark Player': ['b','M14 2L8 10L1 7L4 16L2 23L14 28','M1 10L9 14L5 16ZM3 20H14V22H3ZM6 22L8 26L10 22ZM11 22L13 26L14 22Z',1],
+      'Shield Sheldon': ['p','M14 5L8 2L3 5L1 14L5 24L14 28','M3 10L10 5L11 9L7 12L10 16L5 19ZM8 23L14 18V26Z',2],
+      'Infinity Mijinion': ['y','M14 6L11 3L7 8L3 6L5 14L1 19L7 23L14 27','M1 2L9 9L5 10ZM2 13L8 15L5 19ZM8 20L14 23L9 25Z',3],
+      'Nightmare Mother': ['v','M14 7L9 3L4 6L6 12L1 17L3 25L9 22L14 28','M1 4L5 1L8 6L4 9ZM14 9L8 14L14 20ZM5 24L9 20L12 28Z',0],
+      'High Max': ['p','M14 2L5 6L1 14L4 23L14 28','M14 4L6 9L8 13L14 10ZM2 16L8 19L5 23ZM10 20H14V25H10Z',1],
+      'Gate': ['y','M14 2L10 9L3 3L6 15L3 18L6 26L14 23','M14 4L11 11H14ZM2 8L9 14L4 15ZM1 25L10 18L12 23Z',2],
+      'Sigma': ['g','M14 4L5 2L8 9L2 12L4 20L1 26L14 27','M14 6L11 10L14 13ZM2 4L7 12L5 18ZM7 20L12 24L8 26Z',3],
+    },
+    x7: {
+      'Soldier Stonekong': ['n','M14 4H8L5 9H1V21H5L7 27H14','M2 11H5V18H2ZM7 8L14 5V11H8ZM7 20H14V25H7Z',0],
+      'Tornado Tonion': ['p','M14 2L10 1L12 8L5 11L2 18L6 25L14 28','M6 3L12 9L9 11ZM1 19L14 16V19L2 22ZM5 25L14 22V24Z',1],
+      'Splash Warfly': ['c','M14 5L10 7L3 1L5 12L1 14L3 21L10 20L14 29','M3 4L9 11L6 13ZM2 15L7 17L3 19ZM10 20L14 17V26Z',2],
+      'Flame Hyenard': ['o','M14 4L10 1L8 9L2 6L5 15L2 20L9 25L14 28','M3 2L8 8L5 12ZM1 17L8 20L4 23ZM9 5L14 10V12L10 10ZM9 21L12 23L10 27Z',3],
+      'Ride Boarski': ['r','M14 4L7 7L1 5L4 12L2 21L9 26H14','M1 12L8 22L4 25L1 20ZM9 19H14V25H9ZM11 5H14V10H11Z',0],
+      'Snipe Anteator': ['g','M14 4L6 7L3 14L7 20L12 22L14 30','M1 7L6 9L5 14L1 12ZM6 11L14 6V10ZM8 19L14 17V27Z',1],
+      'Wind Crowrang': ['p','M14 6L10 9L1 2L4 13L1 11L5 19L10 22L14 28','M1 4L11 11L6 11ZM1 13L8 15L6 18ZM9 18L14 16V25Z',2],
+      'Vanishing Gungaroo': ['y','M14 9L10 10L6 1L3 3L6 15L3 20L9 26L14 28','M5 4L9 10L7 13ZM3 19L7 17L8 22ZM11 20H14V24H11Z',3],
+      'Red': ['r','M14 2L9 6L5 4L7 14L2 18L4 27L14 23','M1 13Q3 2 12 1L6 7L5 14ZM10 7L14 12V8ZM6 21L13 19L9 25Z',0],
+      'Sigma': ['b','M14 2L8 5L6 10L2 7L5 18L1 24L10 27H14','M1 3L9 10L6 14L3 11ZM14 5L10 9L14 13ZM2 23L9 19L11 25Z',1],
+    },
+    x8: {
+      'Optic Sunflower': ['y','M14 1L11 6L6 3L6 9L1 9L4 15L1 20L7 21L7 27L12 24L14 29','M14 6L7 12L8 20L14 24ZM2 13L6 14L5 17ZM8 6L11 8L9 10Z',0],
+      'Dark Mantis': ['g','M14 6L10 9L4 7L7 14L4 22L14 27','M2 1L11 10L8 13L4 9ZM1 26L3 13L9 18L5 19ZM11 20L14 17V25Z',1],
+      'Bamboo Pandamonium': ['n','M14 5H10L8 2H3L1 7L5 12L3 20L7 26H14','M3 6L6 4L9 8L6 11ZM7 11L13 14L9 20L5 16ZM10 21H14V25H10Z',2],
+      'Gravity Antonion': ['p','M14 4L9 2L11 9L5 6L2 17L8 23L14 28','M1 12L6 1L4 10L9 14L6 18ZM1 22L10 18L8 24L2 27ZM12 4H14V10H12Z',3],
+      'Earthrock Trilobyte': ['o','M14 2L6 6L3 13L1 22L7 20L5 26L14 28','M14 5L7 9L9 12L14 9ZM2 13L7 14L4 18ZM7 23L14 19V22L7 26Z',0],
+      'Gigabolt Man-O-War': ['c','M14 3Q1 4 1 18L7 16L6 22L10 20L14 27','M3 14Q5 6 14 6V9L9 10L7 15ZM4 18L1 24L5 23L2 29L9 21L5 22L8 18Z',1],
+      'Avalanche Yeti': ['b','M14 2L8 7L5 4L4 11L1 9L3 22L6 20L9 28L14 25','M14 4L10 10H14ZM2 13L8 16L5 21ZM7 19L12 22L10 28Z',2],
+      'Burn Rooster': ['r','M14 1L10 6L6 3L7 10L1 7L5 17L2 21L10 24L14 29','M14 1L10 10H14ZM1 11L8 13L5 16ZM9 18L14 16V25Z',3],
+      'Vile V': ['p','M14 3L7 5L5 10L1 12V21L7 22L10 27H14','M2 1L14 10V13L4 9ZM2 14H5V18H2ZM8 21L14 19V23Z',0],
+      'Sigma': ['o','M14 1L9 6L5 3L3 13L7 20L1 27L14 24','M1 2L9 11L6 15L3 9ZM14 4L10 10L14 12ZM5 24L10 18L12 24Z',1],
+      'Lumine': ['v','M14 1L9 9L1 2L4 14L1 12L6 23L11 21L14 29','M1 6L10 13L5 14ZM3 17L9 18L7 22ZM14 5L11 11L14 16ZM11 21L14 18V26Z',2],
+    },
+  };
+  const inks = {
+    g:['#64da93','#fff16c'], r:['#fa5861','#ffe59b'], b:['#528ded','#aefaff'],
+    p:['#a480ff','#fdd3ff'], y:['#ffc84b','#fff5bf'], c:['#52dcf6','#f5ffff'],
+    o:['#ff8848','#ffee68'], n:['#b9937e','#ffe6c7'], v:['#eb75d6','#a6fffa']
+  };
+  const visors = [
+    ['M6 12L14 15V20L8 18Z','M8 14L13 16V18L9 17Z'],
+    ['M5 13H14V19L9 18Z','M7 14H13L11 17H9Z'],
+    ['M6 14L10 12L14 14V20L8 19Z','M9 15H12V18H9Z'],
+    ['M6 13L14 12V19H10Z','M8 14L14 13V16L10 17Z']
+  ];
+  function renderMark(spec) {
+    const [palette,shape,accent,style] = spec;
+    const [base,trim] = inks[palette];
+    const [mask,eye] = visors[style];
+    const half = '<path fill="'+base+'" d="'+shape+'"/><path fill="'+trim+'" d="'+accent+'"/>' +
+      '<path fill="#101932" d="'+mask+'"/><path fill="'+trim+'" d="'+eye+'"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="31" viewBox="0 0 28 31">' +
+      '<rect width="28" height="31" fill="#0b172f"/>'+half+'<g transform="translate(28 0) scale(-1 1)">'+half+'</g></svg>';
+  }
   function bossBadge(name,game,index){
     const [main,light,dark]=badgePalette[(index+Number(game.slice(1)))%badgePalette.length];
     const id=name.toLowerCase();
@@ -371,7 +481,8 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
     const horns=/rhino|buffalo|beetle|gator|mammoth|kong|boar|tiger|walrus|wolf|yeti|dragoon|rooster/.test(id);
     const antenna=/sponge|octopus|crab|mijinion|tonion|mantis|scaravich|trilobyte|seahorse|anteator/.test(id);
     const crest=wings?'<path d="M3 13L0 3 11 10M25 13L28 3 17 10" fill="'+light+'" stroke="'+dark+'" stroke-width="1.5"/>':horns?'<path d="M6 13L3 1 12 9M22 13L25 1 16 9" fill="'+light+'" stroke="'+dark+'" stroke-width="1.5"/>':antenna?'<path d="M9 12Q3 2 5 1M19 12Q25 2 23 1" fill="none" stroke="'+light+'" stroke-width="2"/>':'<path d="M5 11L9 2 14 7 19 2 23 11" fill="'+light+'" stroke="'+dark+'" stroke-width="1.5"/>';
-    const svg=game==='x4' && x4Emblems[name] ? emblemSvg(x4Emblems[name]) : '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="31" viewBox="0 0 28 31"><rect width="28" height="31" fill="'+dark+'"/><path d="M0 30L8 23 20 23 28 30" fill="'+main+'"/>'+crest+'<path d="M4 12Q4 5 14 5Q24 5 24 12L25 21 19 27 9 27 3 21Z" fill="'+main+'" stroke="'+light+'" stroke-width="1.5"/><path d="M5 15L12 16 14 19 16 16 23 15 21 22 7 22Z" fill="'+light+'"/><path d="M7 16L12 17 11 19 8 19M21 16L16 17 17 19 20 19" fill="'+dark+'"/><path d="M10 24L18 24" stroke="'+dark+'" stroke-width="1.5"/><path d="M1 30L9 26M27 30L19 26" stroke="'+light+'" stroke-width="1.5"/></svg>';
+    const mark = emblems[game]?.[name];
+    const svg=mark ? renderMark(mark) : game==='x4' && x4Emblems[name] ? emblemSvg(x4Emblems[name]) : '<svg xmlns="http://www.w3.org/2000/svg" width="28" height="31" viewBox="0 0 28 31"><rect width="28" height="31" fill="'+dark+'"/><path d="M0 30L8 23 20 23 28 30" fill="'+main+'"/>'+crest+'<path d="M4 12Q4 5 14 5Q24 5 24 12L25 21 19 27 9 27 3 21Z" fill="'+main+'" stroke="'+light+'" stroke-width="1.5"/><path d="M5 15L12 16 14 19 16 16 23 15 21 22 7 22Z" fill="'+light+'"/><path d="M7 16L12 17 11 19 8 19M21 16L16 17 17 19 20 19" fill="'+dark+'"/><path d="M10 24L18 24" stroke="'+dark+'" stroke-width="1.5"/><path d="M1 30L9 26M27 30L19 26" stroke="'+light+'" stroke-width="1.5"/></svg>';
     const img=document.createElement('img');img.className='boss-badge';img.width=28;img.height=31;img.alt='';img.loading='lazy';img.src='data:image/svg+xml,'+encodeURIComponent(svg);return img;
   }
   document.querySelectorAll('.game-panel').forEach(panel=>{
