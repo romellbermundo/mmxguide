@@ -132,9 +132,41 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 .game-panel .cheats .x2-secret{padding:12px}
 .game-panel .cheats .cheat strong{font-size:.85rem}
 .game-panel .cheats .cheat span{font-size:.8rem;margin-top:5px}
+</style><style>
+.tracker{background:#0d2036;border:1px solid #385979;border-radius:10px;margin:9px 0;font-size:.8rem;font-variant-numeric:tabular-nums}
+.tracker summary,.game-rate,.tracker-title,.meter>span{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tracker summary{padding:10px 12px;cursor:pointer;list-style:none;min-height:48px}
+.tracker summary::-webkit-details-marker{display:none}
+.tracker summary:focus-visible,.game-rate:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.meter{flex:1;min-width:0;font-weight:600}
+.tracker b,.expand{color:var(--cyan)}
+.tracker progress{display:block;border:none;appearance:none;width:100%;height:6px;margin-top:6px;border-radius:5px;overflow:hidden;background:#294361;accent-color:var(--cyan)}
+.tracker progress::-webkit-progress-bar{background:#294361}
+.tracker progress::-webkit-progress-value{background:var(--cyan);border-radius:5px}
+.tracker progress::-moz-progress-bar{background:var(--cyan)}
+.expand{font-size:.75rem}.expand::after{content:' ▾'}.tracker[open] .expand::after{content:' ▴'}
+.tracker-body{padding:0 12px 10px}.tracker-title{padding:10px 0;border-top:1px solid var(--line)}
+#series-count,#save-note{color:var(--gold)}
+#game-rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px}
+.game-rate{width:100%;background:#142d46;color:var(--text);font:inherit;border:1px solid #31516d;border-radius:7px;padding:9px;cursor:pointer;text-align:left}
+.game-rate:hover,.game-rate[aria-current]{border-color:var(--cyan);background:#163c52}
+.game-rate .meter{flex:0 0 30%}.game-rate small,.tracker-body p{font-size:.74rem;color:#c2d7e8;line-height:1.5}
+.game-rate small{flex:1}.tracker-body p{margin:9px 0 0}
+@media(max-width:390px){.tracker summary{padding:9px 7px;font-size:.74rem}.tracker-body{padding:0 6px 8px}.game-rate small{font-size:.7rem}}
 </style></head><body><main class="wrap">
 <header><div><h1>MEGA MAN <b>X</b></h1><p class="subtitle">Pocket Field Guide · X1–X8</p></div><span class="tag">X1–X8</span></header>
 <nav class="tabs" aria-label="Select Mega Man X game"><button class="tab" aria-current="page" type="button" data-select-game="x1">X1</button><button class="tab" type="button" data-select-game="x2">X2</button><button class="tab" type="button" data-select-game="x3">X3</button><button class="tab" type="button" data-select-game="x4">X4</button><button class="tab" type="button" data-select-game="x5">X5</button><button class="tab" type="button" data-select-game="x6">X6</button><button class="tab" type="button" data-select-game="x7">X7</button><button class="tab" type="button" data-select-game="x8">X8</button></nav>
+<details class="tracker" id="tracker">
+  <summary><span class="meter"><span>All games <b id="series-rate">—</b></span><progress id="series-bar" aria-label="All games"></progress></span>
+  <span class="meter"><span><span id="current-game">X1</span> <b id="current-rate">—</b></span><progress id="current-bar" aria-label="Selected game"></progress></span>
+  <span class="expand">Details</span></summary>
+  <div class="tracker-body">
+    <div class="tracker-title"><strong>Checklist progress</strong><span id="series-count"></span></div>
+    <div id="game-rates"></div>
+    <p>Each boss and stage pickup counts once across all runs, including optional fights and both character routes. The series total combines all eight checklists. Rescues, X5 starting armor and X8 shopping reminders are separate.</p>
+    <p id="save-note" hidden>Browser storage unavailable. Changes may only last for this visit.</p>
+  </div>
+</details>
 <div class="game-panel" data-game="x1"><div class="section-head"><h2>01 / MAVERICK STAGE GUIDE</h2><small><span id="x1-total" role="status">Heart Tanks 0/8 · Items 0/16</span></small></div>
 <section class="route" aria-label="Eight Maverick stages with weaknesses and collectibles">
 <article class="stage"><div class="stage-top"><img class="boss-art" src="./chill-penguin.png" width="28" height="31" srcset="data:image/png;base64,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" alt="" aria-hidden="true"><div class="stage-info"><div class="stage-name"><span class="stage-no">01</span><strong>Chill Penguin</strong></div><p><span class="field-label">WEAKNESS</span> <em>Flame Mammoth · X-Buster first</em></p></div></div><div class="stage-loot"><div class="loot"><button class="collect-toggle" type="button" data-item="x1-collect-1" aria-pressed="false" aria-label="Mark collectible 1 as collected" title="Mark as collected"><img class="item-art" src="./legs.png" width="22" height="24" alt="" aria-hidden="true"><span class="collect-check" aria-hidden="true">✓</span></button><div><b>LEGS · Dash</b><small>Unmissable cave capsule.</small></div></div><div class="loot"><button class="collect-toggle" type="button" data-item="x1-heart-1" aria-pressed="false" aria-label="Mark Heart Tank in Chill Penguin as collected"><span class="x2-item-placeholder" aria-hidden="true">♥</span><span class="collect-check" aria-hidden="true">✓</span></button><div><b>Heart Tank</b><small>Return with Fire Wave. Climb above the Ride Armor path, head left and burn the second igloo.</small></div></div></div></article>
@@ -232,7 +264,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
       if (!saved[legacy]) continue;
       for (const id of members) saved[id] ??= true;
       delete saved[legacy];
-      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(saved)); } catch (_) { document.getElementById('save-note').hidden = false; }
     }
     const total = document.getElementById(game + '-total');
     function refresh() {
@@ -299,7 +331,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
       document.getElementById(game + '-rescues').textContent = total + ' of 128 Reploids saved';
     }
     function saveRescues() {
-      try { localStorage.setItem(rescueKey, JSON.stringify(rescues)); } catch (_) {}
+      try { localStorage.setItem(rescueKey, JSON.stringify(rescues)); } catch (_) { document.getElementById('save-note').hidden = false; }
       countRescues();
     }
     for (const field of fields) {
@@ -336,7 +368,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
     button.addEventListener('click', () => {
       collected[id] = !collected[id];
       counters[game]?.();
-      try { localStorage.setItem(key, JSON.stringify(collected)); } catch (_) {}
+      try { localStorage.setItem(key, JSON.stringify(collected)); } catch (_) { document.getElementById('save-note').hidden = false; }
       render();
     });
   });
@@ -523,10 +555,65 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
     button.title='Mark boss defeated';
     portrait.replaceWith(button);button.append(portrait);
     function draw(){const done=!!saved[id];button.setAttribute('aria-pressed',String(done));button.setAttribute('aria-label',(done?'Unmark ':'Mark ')+bossName+(done?' as defeated':' as defeated'));button.title=done?'Defeated — tap to undo':'Mark boss defeated'}
-    draw();button.addEventListener('click',()=>{saved[id]=!saved[id];try{localStorage.setItem(key,JSON.stringify(saved))}catch(_){}draw()});
+    draw();button.addEventListener('click',()=>{saved[id]=!saved[id];try{localStorage.setItem(key,JSON.stringify(saved))}catch(_){document.getElementById('save-note').hidden=false;}draw()});
+  });
+  // Read rendered controls after the per-game save migrations have run.
+  const tracker = document.getElementById('tracker');
+  const outsideChecklist = new Set(['x5-collect-1','x8-collect-3','x8-collect-4']);
+  const byId = id => document.getElementById(id);
+  const rates = Array.from(document.querySelectorAll('.game-panel'), panel => {
+    const game = panel.dataset.game;
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'game-rate';
+    row.innerHTML = '<span class="meter"><span>'+game.toUpperCase()+' <b></b></span><progress aria-label="'+game.toUpperCase()+'"></progress></span><small></small>';
+    row.addEventListener('click', () => {
+      selectGame(game);
+      tracker.open = false;
+      document.querySelector('.tab[aria-current]').focus();
+    });
+    byId('game-rates').append(row);
+    return {game, row, bosses: Array.from(panel.querySelectorAll('.boss-clear')),
+      items: Array.from(panel.querySelectorAll('.collect-toggle')).filter(el => !outsideChecklist.has(el.dataset.item)),
+      rescues: Array.from(panel.querySelectorAll('[data-rescue]'))};
+  });
+  function meter(label, bar, done, total) {
+    bar.max = total || 1;
+    bar.value = done;
+    label.textContent = total ? Math.min(done === total ? 100 : 99, Math.round(100 * done / total)) + '%' : '—';
+  }
+  function refreshDashboard() {
+    const checked = list => list.filter(el => el.getAttribute('aria-pressed') === 'true').length;
+    let all = 0, finished = 0;
+    for (const {game,row,bosses,items,rescues} of rates) {
+      const wins = checked(bosses), found = checked(items);
+      const done = wins + found, total = bosses.length + items.length;
+      all += total;
+      finished += done;
+      meter(row.querySelector('b'), row.querySelector('progress'), done, total);
+      let info = 'Bosses '+wins+'/'+bosses.length+' · Items '+found+'/'+items.length;
+      if (rescues.length) info += ' · Rescues '+rescues.reduce((n, el) => n + Number(el.value), 0)+'/128';
+      row.querySelector('small').textContent = info;
+      if (game === activeGame) {
+        row.setAttribute('aria-current','true');
+        byId('current-game').textContent = game.toUpperCase();
+        meter(byId('current-rate'), byId('current-bar'), done, total);
+      } else row.removeAttribute('aria-current');
+    }
+    byId('series-count').textContent = finished+' / '+all;
+    meter(byId('series-rate'), byId('series-bar'), finished, all);
+  }
+  let activeGame;
+  document.addEventListener('click', event => {
+    if (event.target.closest('.collect-toggle, .boss-clear')) refreshDashboard();
+  });
+  document.addEventListener('change', event => {
+    if (event.target.matches('[data-rescue]')) refreshDashboard();
   });
   const gameButtons = document.querySelectorAll('[data-select-game]');
   function selectGame(game) {
+    activeGame = game;
+    refreshDashboard();
     document.querySelectorAll('.game-panel').forEach(panel => { panel.hidden = panel.dataset.game !== game; });
     gameButtons.forEach(button => { if (button.dataset.selectGame === game) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current'); });
     document.querySelector('.tag').textContent = game.toUpperCase();
