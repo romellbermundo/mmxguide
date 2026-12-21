@@ -100,6 +100,15 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 .fortress-tip{display:block;color:var(--muted);font-size:.58rem;line-height:1.25;margin-top:3px}
 .fortress-stage .stage-info{min-width:0}
 .fortress-stage .fortress-placeholder{flex-shrink:0}
+
+/* Tap a Maverick portrait to mark the stage cleared; never obscure its art. */
+.boss-clear{position:relative;flex:0 0 30px;width:30px;height:33px;padding:0;border:0;border-radius:5px;background:transparent;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.boss-clear .boss-art,.boss-clear .x2-placeholder{pointer-events:none}
+.boss-clear[aria-pressed="true"]::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#27c98e;color:#052019;font-size:12px;font-weight:900;line-height:15px;box-shadow:0 0 0 2px #102137;animation:clear-pop .2s ease-out}
+.boss-clear[aria-pressed="true"] .boss-art,.boss-clear[aria-pressed="true"] .x2-placeholder{filter:saturate(.65);opacity:.7}
+.boss-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@keyframes clear-pop{from{transform:scale(.5)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.boss-clear[aria-pressed="true"]::after{animation:none}}
 </style></head><body><main class="wrap">
 <header><div><h1>MEGA MAN <b>X</b></h1><p class="subtitle">Pocket Field Guide · X1–X8</p></div><span class="tag">X1–X8</span></header>
 <nav class="tabs" aria-label="Select Mega Man X game"><button class="tab" aria-current="page" type="button" data-select-game="x1">X1</button><button class="tab" type="button" data-select-game="x2">X2</button><button class="tab" type="button" data-select-game="x3">X3</button><button class="tab" type="button" data-select-game="x4">X4</button><button class="tab" type="button" data-select-game="x5">X5</button><button class="tab" type="button" data-select-game="x6">X6</button><button class="tab" type="button" data-select-game="x7">X7</button><button class="tab" type="button" data-select-game="x8">X8</button></nav>
@@ -150,6 +159,23 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
       try { localStorage.setItem(key, JSON.stringify(collected)); } catch (_) {}
       render();
     });
+  });
+  // Boss progress is independent of item progress and stored per game.
+  document.querySelectorAll('.game-panel .stage').forEach(stage => {
+    const top=stage.querySelector('.stage-top');
+    const portrait=top?.querySelector('.boss-art, .x2-placeholder');
+    const bossName=top?.querySelector('.stage-name strong')?.textContent?.trim();
+    const panel=stage.closest('.game-panel');
+    if(!portrait||!bossName||!panel)return;
+    const game=panel.dataset.game;
+    const key='mmxguide-'+game+'-bosses-v1';
+    const id=bossName.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+    let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(_){}
+    const button=document.createElement('button');button.type='button';button.className='boss-clear';
+    button.title='Mark boss defeated';
+    portrait.replaceWith(button);button.append(portrait);
+    function draw(){const done=!!saved[id];button.setAttribute('aria-pressed',String(done));button.setAttribute('aria-label',(done?'Unmark ':'Mark ')+bossName+(done?' as defeated':' as defeated'));button.title=done?'Defeated — tap to undo':'Mark boss defeated'}
+    draw();button.addEventListener('click',()=>{saved[id]=!saved[id];try{localStorage.setItem(key,JSON.stringify(saved))}catch(_){}draw()});
   });
   const gameButtons = document.querySelectorAll('[data-select-game]');
   function selectGame(game) {
