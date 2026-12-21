@@ -109,6 +109,14 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 .boss-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 @keyframes clear-pop{from{transform:scale(.5)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.boss-clear[aria-pressed="true"]::after{animation:none}}
+
+/* X1 reference: preserve compact SNES-sized portrait frames while displaying
+   higher-resolution artwork at its natural proportions (never stretch). */
+.game-panel[data-game="x1"] .boss-clear{flex:0 0 30px;width:30px;height:34px;overflow:visible}
+.game-panel[data-game="x1"] .boss-clear .boss-art{width:28px;height:31px;object-fit:contain;image-rendering:auto}
+.game-panel[data-game="x1"] .boss-clear:active .boss-art{transform:scale(.94)}
+.game-panel[data-game="x1"] .boss-clear[aria-pressed="true"] .boss-art{transition:opacity .2s ease,filter .2s ease}
+@media(prefers-reduced-motion:reduce){.game-panel[data-game="x1"] .boss-clear .boss-art{transition:none}}
 </style></head><body><main class="wrap">
 <header><div><h1>MEGA MAN <b>X</b></h1><p class="subtitle">Pocket Field Guide · X1–X8</p></div><span class="tag">X1–X8</span></header>
 <nav class="tabs" aria-label="Select Mega Man X game"><button class="tab" aria-current="page" type="button" data-select-game="x1">X1</button><button class="tab" type="button" data-select-game="x2">X2</button><button class="tab" type="button" data-select-game="x3">X3</button><button class="tab" type="button" data-select-game="x4">X4</button><button class="tab" type="button" data-select-game="x5">X5</button><button class="tab" type="button" data-select-game="x6">X6</button><button class="tab" type="button" data-select-game="x7">X7</button><button class="tab" type="button" data-select-game="x8">X8</button></nav>
@@ -163,7 +171,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
   // Boss progress is independent of item progress and stored per game.
   document.querySelectorAll('.game-panel .stage').forEach(stage => {
     const top=stage.querySelector('.stage-top');
-    const portrait=top?.querySelector('.boss-art, .x2-placeholder');
+    const portrait=top?.querySelector('.boss-art, .x2-placeholder, .fortress-placeholder');
     const bossName=top?.querySelector('.stage-name strong')?.textContent?.trim();
     const panel=stage.closest('.game-panel');
     if(!portrait||!bossName||!panel)return;
