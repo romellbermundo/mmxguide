@@ -40,8 +40,16 @@ if x1.count('class="boss-art"') != 8:
     errors.append("X1 must contain exactly eight boss portraits")
 if x1.count('class="item-art"') != 8:
     errors.append("X1 must contain exactly eight collectible images")
-if x1.count('class="collect-toggle"') != 8:
-    errors.append("X1 must retain eight collectible toggles")
+for game in ("x1", "x2"):
+    panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
+    buttons = re.findall(r'<button [^>]*class="collect-toggle"[^>]*>', panel)
+    if len(buttons) != 16:
+        errors.append(f"{game} must have 16 collectible toggles")
+    for kind in ("collect", "heart"):
+        for number in range(1, 9):
+            item = f'{game}-{kind}-{number}'
+            if sum(f'data-item="{item}"' in button for button in buttons) != 1:
+                errors.append(f"Expected exactly one toggle for {item}")
 if 'mmxguide-snes-sprites.webp' in x1 or '--sx:' in x1:
     errors.append("X1 must not use legacy sprite-sheet cropping")
 if '.boss-art' not in html or '.item-art' not in html:
@@ -51,4 +59,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 8 bosses, 6 icon types, 8 collectibles; native PNG dimensions verified.")
+print("Artwork QA passed: 8 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
