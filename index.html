@@ -103,7 +103,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 
 /* Tap a Maverick portrait to mark the stage cleared; never obscure its art. */
 .boss-clear{position:relative;flex:0 0 30px;width:30px;height:33px;padding:0;border:0;border-radius:5px;background:transparent;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
-.boss-clear .boss-art,.boss-clear .x2-placeholder{pointer-events:none}
+.boss-clear .boss-art,.boss-clear .boss-badge,.boss-clear .x2-placeholder{pointer-events:none}
 .boss-clear[aria-pressed="true"]::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#27c98e;color:#052019;font-size:12px;font-weight:900;line-height:15px;box-shadow:0 0 0 2px #102137;animation:clear-pop .2s ease-out}
 .boss-clear[aria-pressed="true"] .boss-art,.boss-clear[aria-pressed="true"] .x2-placeholder{filter:saturate(.65);opacity:.7}
 .boss-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -206,7 +206,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
   // Boss progress is independent of item progress and stored per game.
   document.querySelectorAll('.game-panel .stage').forEach(stage => {
     const top=stage.querySelector('.stage-top');
-    const portrait=top?.querySelector('.boss-art, .x2-placeholder, .fortress-placeholder');
+    const portrait=top?.querySelector('.boss-art, .boss-badge, .x2-placeholder, .fortress-placeholder');
     const bossName=top?.querySelector('.stage-name strong')?.textContent?.trim();
     const panel=stage.closest('.game-panel');
     if(!portrait||!bossName||!panel)return;
