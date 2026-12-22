@@ -1,6 +1,12 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '10';
+const version = prefix + '11';
 const assets = [
+  "./x3-bit.png",
+  "./x3-byte.png",
+  "./x3-vile-mk-2.png",
+  "./x3-dr-doppler.png",
+  "./x3-sigma.png",
+  "./x3-kaiser-sigma.png",
   "./x2-violen.png",
   "./x2-serges.png",
   "./x2-agile.png",
