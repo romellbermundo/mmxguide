@@ -1,6 +1,14 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '1';
+const version = prefix + '2';
 const assets = [
+  "./x2-wire-sponge.png",
+  "./x2-wheel-gator.png",
+  "./x2-bubble-crab.png",
+  "./x2-flame-stag.png",
+  "./x2-morph-moth.png",
+  "./x2-magna-centipede.png",
+  "./x2-crystal-snail.png",
+  "./x2-overdrive-ostrich.png",
   "./index.html",
   "./manifest.webmanifest",
   "./guide-180.png",
