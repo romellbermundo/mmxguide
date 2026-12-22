@@ -153,6 +153,13 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 .game-rate .meter{flex:0 0 30%}.game-rate small,.tracker-body p{font-size:.74rem;color:#c2d7e8;line-height:1.5}
 .game-rate small{flex:1}.tracker-body p{margin:9px 0 0}
 @media(max-width:390px){.tracker summary{padding:9px 7px;font-size:.74rem}.tracker-body{padding:0 6px 8px}.game-rate small{font-size:.7rem}}
+</style><style>
+.backup-tools{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.backup-tools>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.backup-tools button{flex:1 1 135px;min-height:44px;padding:6px;background:#173b53;color:var(--cyan);border:1px solid #51889d;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}
+.backup-tools button:hover,.backup-tools button:focus-visible{border-color:var(--gold);color:var(--gold)}
+#backup-status{color:var(--gold)}
+#backup-status:empty{display:none}
 </style></head><body><main class="wrap">
 <header><div><h1>MEGA MAN <b>X</b></h1><p class="subtitle">Pocket Field Guide · X1–X8</p></div><span class="tag">X1–X8</span></header>
 <nav class="tabs" aria-label="Select Mega Man X game"><button class="tab" aria-current="page" type="button" data-select-game="x1">X1</button><button class="tab" type="button" data-select-game="x2">X2</button><button class="tab" type="button" data-select-game="x3">X3</button><button class="tab" type="button" data-select-game="x4">X4</button><button class="tab" type="button" data-select-game="x5">X5</button><button class="tab" type="button" data-select-game="x6">X6</button><button class="tab" type="button" data-select-game="x7">X7</button><button class="tab" type="button" data-select-game="x8">X8</button></nav>
@@ -164,6 +171,14 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
     <div class="tracker-title"><strong>Checklist progress</strong><span id="series-count"></span></div>
     <div id="game-rates"></div>
     <p>Each boss and stage pickup counts once across all runs, including optional fights and both character routes. The series total combines all eight checklists. Rescues, X5 starting armor and X8 shopping reminders are separate.</p>
+    <div class="backup-tools">
+      <strong>Transfer progress</strong>
+      <p>Download all eight games as one JSON file. On another device, open Details and choose Restore backup. Files stay on your device.</p>
+      <div><button type="button" id="backup-out">Download backup</button>
+      <button type="button" id="backup-in">Restore backup</button></div>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      <p id="backup-status" role="status"></p>
+    </div>
     <p id="save-note" hidden>Browser storage unavailable. Changes may only last for this visit.</p>
   </div>
 </details>
@@ -551,7 +566,7 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
       bossProgress.set(key, state && typeof state === 'object' && !Array.isArray(state) ? state : {});
     }
     const saved = bossProgress.get(key);
-    const button=document.createElement('button');button.type='button';button.className='boss-clear';
+    const button=document.createElement('button');button.type='button';button.className='boss-clear';button.setAttribute('data-boss',id);
     button.title='Mark boss defeated';
     portrait.replaceWith(button);button.append(portrait);
     function draw(){const done=!!saved[id];button.setAttribute('aria-pressed',String(done));button.setAttribute('aria-label',(done?'Unmark ':'Mark ')+bossName+(done?' as defeated':' as defeated'));button.title=done?'Defeated — tap to undo':'Mark boss defeated'}
@@ -620,6 +635,94 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
     if (location.hash !== '#' + game) history.replaceState(null, '', '#' + game);
   }
   gameButtons.forEach(button => button.addEventListener('click', () => selectGame(button.dataset.selectGame)));
+  // Back up only guide controls, including optional checks outside the dashboard score.
+  function snapshot() {
+    const records = {};
+    for (const {game,bosses,rescues} of rates) {
+      const items = document.querySelectorAll('[data-item^="' + game + '-"]');
+      const checked = el => el.getAttribute('aria-pressed') === 'true';
+      const loot = Object.fromEntries(Array.from(items, el => [el.dataset.item, checked(el)]));
+      for (const field of rescues) loot[field.dataset.rescue] = Number(field.value);
+      records['mmxguide-'+game+'-collected-v1'] = loot;
+      records['mmxguide-'+game+'-bosses-v1'] = Object.fromEntries(bosses.map(el => [el.dataset.boss, checked(el)]));
+    }
+    return {format:'mmxguide',version:1,records};
+  }
+  function validateBackup(input) {
+    const template = snapshot();
+    function check(value, expected) {
+      if (typeof expected === 'object') {
+        if (!value || typeof value !== 'object' || Array.isArray(value) ||
+            Object.keys(value).length !== Object.keys(expected).length) throw Error();
+        for (const [key, sample] of Object.entries(expected)) {
+          if (!Object.prototype.hasOwnProperty.call(value,key)) throw Error();
+          check(value[key], sample);
+        }
+      } else if (typeof expected === 'boolean') {
+        if (typeof value !== 'boolean') throw Error();
+      } else if (!Number.isInteger(value) || value < 0 || value > 16) throw Error();
+    }
+    if (input?.format !== template.format || input.version !== template.version) throw Error();
+    check(input.records, template.records);
+    return input.records;
+  }
+  function restoreRecords(records, storage) {
+    const previous = Object.keys(records).map(key => [key, storage.getItem(key)]);
+    let written = 0;
+    try {
+      for (const [key,value] of Object.entries(records)) {
+        storage.setItem(key, JSON.stringify(value));
+        written++;
+      }
+    } catch (error) {
+      for (const [key,value] of previous.slice(0,written).reverse()) {
+        if (value === null) storage.removeItem(key);
+        else storage.setItem(key,value);
+      }
+      throw error;
+    }
+  }
+  const note = byId('backup-status');
+  const picker = byId('backup-file');
+  byId('backup-out').addEventListener('click', () => {
+    try {
+      const backup = snapshot();
+      validateBackup(backup);
+      const url = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)], {type:'application/json'}));
+      const link = document.createElement('a');
+      link.download = 'mmxguide-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+      link.href = url;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url),60000);
+      note.textContent = 'Backup prepared. Check your downloads or save the file when prompted.';
+    } catch (_) { note.textContent = 'Could not create a backup in this browser.'; }
+  });
+  byId('backup-in').addEventListener('click', () => picker.click());
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    if (!file) return;
+    picker.value = '';
+    let records;
+    try {
+      if (file.size > 262144) throw Error();
+      records = validateBackup(JSON.parse(await file.text()));
+    } catch (_) {
+      note.textContent = 'Invalid or incompatible guide backup. No progress changed.';
+      return;
+    }
+    const values = Object.values(records).flatMap(record => Object.values(record));
+    const checked = values.filter(value => value === true).length;
+    const rescued = values.reduce((sum,value) => typeof value === 'number' ? sum + value : sum,0);
+    if (!window.confirm('Restore all eight games? This file contains '+checked+' checked boxes and '+rescued+' rescues. It will replace current progress on this device. Download a backup first if you want to keep it.')) {
+      note.textContent = 'Restore canceled. No progress changed.';
+      return;
+    }
+    try { restoreRecords(records, localStorage); }
+    catch (_) { note.textContent = 'Restore failed. Check browser storage and available space before retrying.'; return; }
+    location.reload();
+  });
   const initialGame = /^#x[1-8]$/.test(location.hash) ? location.hash.slice(1) : 'x1';
   selectGame(initialGame);
 })();
