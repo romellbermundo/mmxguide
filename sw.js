@@ -1,6 +1,26 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '16';
+const version = prefix + '17';
 const assets = [
+  "./item-heart.png",
+  "./item-weapon-tank.png",
+  "./item-ex-tank.png",
+  "./item-fourth.png",
+  "./item-kangaroo.png",
+  "./item-hawk.png",
+  "./item-frog.png",
+  "./item-chimera.png",
+  "./item-converter.png",
+  "./item-generator.png",
+  "./item-shield.png",
+  "./item-barrier.png",
+  "./item-glaive.png",
+  "./item-knuckle.png",
+  "./item-fan.png",
+  "./item-breaker.png",
+  "./item-life-bottle.png",
+  "./item-weapon-bottle.png",
+  "./item-coins.png",
+  "./item-spring.png",
   "./x8-vile-v.png",
   "./x8-sigma.png",
   "./x8-lumine.png",
