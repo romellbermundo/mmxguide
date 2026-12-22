@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOSSES = ("chill-penguin", "spark-mandrill", "armored-armadillo",
           "launch-octopus", "boomer-kuwanger", "sting-chameleon",
           "storm-eagle", "flame-mammoth")
+FORTRESS = ("x1-vile", "x1-bospider", "x1-rangda-bangda", "x1-d-rex", "x1-velguarder", "x1-sigma-phase-1", "x1-wolf-sigma")
 ITEMS = ("legs", "body", "helmet", "arms", "sub-tank", "extra-life")
 errors = []
 html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -27,7 +28,7 @@ def validate_png(name, expected):
     if size != expected:
         errors.append(f"{path.name}: {size}, expected {expected}")
 
-for name in BOSSES:
+for name in BOSSES + FORTRESS:
     validate_png(name, (28, 31))
     if f'src="./{name}.png" width="28" height="31"' not in x1:
         errors.append(f"Missing native-size HTML portrait reference: {name}")
@@ -36,8 +37,8 @@ for name in ITEMS:
     if f'src="./{name}.png" width="22" height="24"' not in x1:
         errors.append(f"Missing native-size HTML icon reference: {name}")
 
-if x1.count('class="boss-art"') != 8:
-    errors.append("X1 must contain exactly eight boss portraits")
+if x1.count('class="boss-art"') != len(BOSSES + FORTRESS):
+    errors.append("X1 must contain eight Maverick and seven fortress portraits")
 if x1.count('class="item-art"') != 8:
     errors.append("X1 must contain exactly eight collectible images")
 for game in ("x1", "x2"):
@@ -59,4 +60,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 8 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
