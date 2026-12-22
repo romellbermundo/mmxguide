@@ -41,15 +41,17 @@ if x1.count('class="boss-art"') != len(BOSSES + FORTRESS):
     errors.append("X1 must contain eight Maverick and seven fortress portraits")
 if x1.count('class="item-art"') != 8:
     errors.append("X1 must contain exactly eight collectible images")
-for game in ("x1", "x2", "x3"):
+portrait_counts = {"x2": 14, "x3": 14, "x4": 13}
+for game in ("x1", *portrait_counts):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
-    if game in ("x2", "x3"):
+    if game in portrait_counts:
+        expected = portrait_counts[game]
         portraits = re.findall(rf'<img class="boss-art" src="\./({game}-[a-z0-9-]+)\.png" width="28" height="31"', panel)
-        if len(portraits) != 14 or len(set(portraits)) != 14:
-            errors.append(f"{game} needs 14 distinct portraits")
+        if len(portraits) != expected or len(set(portraits)) != expected:
+            errors.append(f"{game} needs {expected} distinct portraits")
         for portrait in portraits:
             validate_png(portrait, (28, 31))
-    if game == "x3":
+    if game not in ("x1", "x2"):
         continue
     buttons = re.findall(r'<button [^>]*class="collect-toggle"[^>]*>', panel)
     if len(buttons) != 16:
@@ -68,4 +70,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 14 X3 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 14 X3 bosses, 13 X4 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
