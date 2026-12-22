@@ -43,6 +43,12 @@ if x1.count('class="item-art"') != 8:
     errors.append("X1 must contain exactly eight collectible images")
 for game in ("x1", "x2"):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
+    if game == "x2":
+        portraits = re.findall(r'<img class="boss-art" src="\./(x2-[a-z0-9-]+)\.png" width="28" height="31"', panel)
+        if len(portraits) != 14 or len(set(portraits)) != 14:
+            errors.append("X2 needs 14 distinct portraits")
+        for portrait in portraits:
+            validate_png(portrait, (28, 31))
     buttons = re.findall(r'<button [^>]*class="collect-toggle"[^>]*>', panel)
     if len(buttons) != 16:
         errors.append(f"{game} must have 16 collectible toggles")
@@ -60,4 +66,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
