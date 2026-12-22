@@ -1,0 +1,67 @@
+const prefix = 'mmxguide-offline-';
+const version = prefix + '1';
+const assets = [
+  "./index.html",
+  "./manifest.webmanifest",
+  "./guide-180.png",
+  "./guide-192.png",
+  "./guide-512.png",
+  "./chill-penguin.png",
+  "./legs.png",
+  "./spark-mandrill.png",
+  "./sub-tank.png",
+  "./armored-armadillo.png",
+  "./launch-octopus.png",
+  "./boomer-kuwanger.png",
+  "./sting-chameleon.png",
+  "./body.png",
+  "./storm-eagle.png",
+  "./helmet.png",
+  "./flame-mammoth.png",
+  "./arms.png",
+  "./extra-life.png"
+];
+const absolute = path => new URL(path,self.registration.scope).href;
+const paths = new Set(assets.map(absolute));
+const home = absolute('./index.html');
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(version);
+    await cache.addAll(assets.map(path => new Request(absolute(path), {cache:'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(prefix) && key !== version) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+async function loadGuide(request, key) {
+  const cache = await caches.open(version);
+  try {
+    const response = await fetch(request);
+    if (response.ok && !response.redirected) {
+      try { await cache.put(key, response.clone()); } catch (_) {}
+      return response;
+    }
+    return await cache.match(key) || response;
+  } catch (error) {
+    const saved = await cache.match(key);
+    if (saved) return saved;
+    throw error;
+  }
+}
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  url.search = '';
+  url.hash = '';
+  const key = url.href === absolute('./') ? home : url.href;
+  if (paths.has(key)) event.respondWith(loadGuide(req, key));
+});
