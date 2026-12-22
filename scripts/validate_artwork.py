@@ -41,7 +41,7 @@ if x1.count('class="boss-art"') != len(BOSSES + FORTRESS):
     errors.append("X1 must contain eight Maverick and seven fortress portraits")
 if x1.count('class="item-art"') != 8:
     errors.append("X1 must contain exactly eight collectible images")
-portrait_counts = {"x2": 14, "x3": 14, "x4": 13, "x5": 13, "x6": 12}
+portrait_counts = {"x2": 14, "x3": 14, "x4": 13, "x5": 13, "x6": 12, "x7": 10}
 for game in ("x1", *portrait_counts):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
     if game in portrait_counts:
@@ -70,4 +70,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 14 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 14 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 10 X7 bosses, 6 icon types, 16 pickups each in X1 and X2; native PNG dimensions verified.")
