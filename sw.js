@@ -1,6 +1,15 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '6';
+const version = prefix + '7';
 const assets = [
+  "./x7-soldier-stonekong.png",
+  "./x7-tornado-tonion.png",
+  "./x7-splash-warfly.png",
+  "./x7-flame-hyenard.png",
+  "./x7-ride-boarski.png",
+  "./x7-snipe-anteator.png",
+  "./x7-wind-crowrang.png",
+  "./x7-vanishing-gungaroo.png",
+
   "./x6-commander-yammark.png",
   "./x6-ground-scaravich.png",
   "./x6-blaze-heatnix.png",
