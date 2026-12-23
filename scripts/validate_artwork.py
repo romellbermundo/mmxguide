@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fail CI when native-resolution X1 artwork or its HTML contract drifts."""
 from pathlib import Path
+import hashlib
 import re
 import struct
 import sys
@@ -11,6 +12,20 @@ BOSSES = ("chill-penguin", "spark-mandrill", "armored-armadillo",
           "storm-eagle", "flame-mammoth")
 FORTRESS = ("x1-vile", "x1-bospider", "x1-rangda-bangda", "x1-d-rex", "x1-velguarder", "x1-sigma-phase-1", "x1-wolf-sigma")
 ITEMS = ("legs", "body", "helmet", "arms", "sub-tank", "extra-life")
+def check_reference():
+    reference = ROOT / 'chill-penguin.png'
+    pinned = 'b10e43436ae518150fa6338603724ecb8effbe07abfe0f2f180d3ee7eca4178f'
+    if not reference.is_file() or hashlib.sha256(reference.read_bytes()).hexdigest() != pinned:
+        sys.exit("Restore the approved Chill Penguin PNG before making artwork.")
+    if pinned not in (ROOT / 'ASSET_MAP.md').read_text(encoding='utf-8'):
+        sys.exit("Artwork guide and approved reference digest disagree.")
+    print("Approved artwork verified. Open chill-penguin.png for visual comparison.")
+
+
+check_reference()
+if sys.argv[1:] == ['--reference-only']:
+    sys.exit(0)
+
 errors = []
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 x1 = html.split('data-game="x1"', 1)[-1].split('data-game="x2"', 1)[0]
@@ -27,6 +42,14 @@ def validate_png(name, expected):
     size = struct.unpack(">II", raw[16:24])
     if size != expected:
         errors.append(f"{path.name}: {size}, expected {expected}")
+
+if re.search(r'<img\b[^>]*\bsrcset\s*=', html, re.I):
+    errors.append("Use the validated PNG directly for guide artwork")
+first_card = x1.split('<article', 1)[-1].split('</article>', 1)[0]
+if 'src="./chill-penguin.png"' not in first_card or '<strong>Chill Penguin</strong>' not in first_card:
+    errors.append("X1 card 01 must display the approved Chill Penguin portrait")
+if html.count('class="boss-art"') != 106:
+    errors.append("Expected 106 boss portraits")
 
 for name in BOSSES + FORTRESS:
     validate_png(name, (28, 31))
@@ -48,7 +71,7 @@ for icon in set(icons):
     validate_png(icon, (22, 24))
     if f'"./{icon}.png"' not in (ROOT / 'sw.js').read_text(encoding='utf-8'):
         errors.append(f"Missing offline icon: {icon}")
-portrait_counts = {"x2": 14, "x3": 14, "x4": 13, "x5": 13, "x6": 12, "x7": 10, "x8": 11}
+portrait_counts = {"x2": 14, "x3": 17, "x4": 13, "x5": 13, "x6": 12, "x7": 11, "x8": 11}
 for game in ("x1", *portrait_counts):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
     if game in portrait_counts:
@@ -77,4 +100,4 @@ if 'object-fit:contain' not in html:
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 14 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 10 X7 bosses, 11 X8 bosses, 155 collectible icons, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 17 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 11 X7 bosses, 11 X8 bosses, 155 collectible icons, 16 pickups each in X1 and X2; native PNG dimensions verified.")
