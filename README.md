@@ -16,7 +16,7 @@
 
 ## Using the guide
 
-Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](https://romellbermundo.github.io/mmxguide/#x3). Read down the left column, then the right. Each card puts weapon advice first and stage pickups below it. Expand **Battle tip** for a tactic. The second section covers late and alternate encounters. **Cheats & secrets** lists the relevant platform or difficulty.
+Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](https://romellbermundo.github.io/mmxguide/#x3). Read down the left column, then the right. Each card puts weapon advice first and stage pickups below it. Tap the gold **?** beside a weapon to reveal that boss’s strategy. Tap the minus button to close it. The second section covers late and alternate encounters. **Cheats & secrets** lists the relevant platform or difficulty.
 
 Tap a portrait to mark a boss defeated or an item icon to mark a pickup. Tap again to undo. All checkmarks are optional. There are no completion percentages or rescue counters. The guide covers 64 regular Mavericks, 42 additional encounter cards and 155 item and upgrade checkmarks. The four mutually exclusive X3 enhancement chips are separate notes on their stages. Skip them all if you want Gold Armor.
 

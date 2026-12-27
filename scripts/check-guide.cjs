@@ -52,8 +52,23 @@ async function run(){
  return [...panel.querySelectorAll('img')].some(e=>!e.naturalWidth)||document.documentElement.scrollWidth>innerWidth||[...panel.querySelectorAll('.route')].some(s=>new Set([...s.querySelectorAll('.stage')].map(e=>e.offsetLeft)).size!==2)});
  assert.equal(bad,false,'X'+i+' at '+width);
  }}
- await p.locator('.game-panel:not([hidden]) .fight-tip summary').first().click();
- assert.equal(await p.locator('.fight-tip[open]').count(),1);
+ const keys=p.locator('.tip-key');
+ assert.equal(await keys.count(),106);
+ assert.equal(await p.locator('.strategy:visible').count(),0);
+ assert.equal(await p.locator('.fight-tip').count(),4);
+ for(let i=1;i<=8;i++){
+   await game(i);
+   const targets=p.locator('.game-panel:not([hidden]) .tip-key');
+   for(const button of [targets.first(),targets.last()]){
+     const tip=p.locator('#'+await button.getAttribute('aria-controls'));
+     await button.click();assert.ok(await tip.isVisible());
+     assert.equal(await button.getAttribute('aria-expanded'),'true');
+     await button.click();assert.ok(await tip.isHidden());
+     await button.press('Enter');assert.ok(await tip.isVisible());
+     await button.press('Escape');assert.ok(await tip.isHidden());
+   }
+   assert.equal(await boss.getAttribute('aria-pressed'),'true');
+ }
  assert.deepEqual(errors,[]);console.log('PASS: 261 controls, export, restore, cancel, invalid and legacy backups, offline navigation, images, tips and two columns for X1–X8 at 320/375/1280.');
  }finally{await browser.close()}
 }
