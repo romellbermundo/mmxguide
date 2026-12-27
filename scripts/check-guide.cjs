@@ -1,0 +1,60 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{
+ const name=new URL(req.url,'http://localhost').pathname.split('/').pop()||'index.html';
+ if(!/^[a-z0-9.-]+$/i.test(name)||!fs.existsSync(path.join(root,name))||!fs.statSync(path.join(root,name)).isFile()){res.writeHead(404);return res.end()}
+ res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
+ res.end(fs.readFileSync(path.join(root,name)));
+});
+async function run(){
+ const browser=await chromium.launch(process.env.MMX_BROWSER?{executablePath:process.env.MMX_BROWSER}:{});
+ try{
+ const context=await browser.newContext({viewport:{width:375,height:812}}),p=await context.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
+ const url='http://127.0.0.1:'+server.address().port+'/mmxguide/';
+ await p.goto(url);await p.waitForFunction(()=>document.querySelector('#offline-note').textContent==='Ready offline');
+ await p.evaluate(()=>navigator.serviceWorker.ready);
+ const game=i=>p.locator('[data-select-game="x'+i+'"]').click();
+ const boss=p.locator('.game-panel:not([hidden]) .boss-clear').first(),item=p.locator('.game-panel:not([hidden]) .collect-toggle').first();
+ for(let i=1;i<=8;i++){await game(i);await boss.click();await item.click()}
+ const download=p.waitForEvent('download');await p.locator('.transfer summary').first().click();await p.locator('#backup-out').click();
+ const data=JSON.parse(fs.readFileSync(await (await download).path(),'utf8'));
+ const flatten=()=>Object.values(data.records).flatMap(Object.values);
+ assert.equal(flatten().length,261);assert.equal(flatten().filter(Boolean).length,16);
+ const restore=async obj=>p.locator('#backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(obj))});
+ await item.click();await boss.click();
+ await restore({...data,records:{}});await p.getByText(/Invalid or incompatible/).waitFor();
+ p.once('dialog',d=>d.dismiss());await restore(data);await p.getByText(/Restore canceled/).waitFor();
+ assert.equal(await item.getAttribute('aria-pressed'),'false');
+ const apply=async obj=>{p.once('dialog',d=>d.accept());await Promise.all([p.waitForEvent('load'),restore(obj)]);assert.equal(await item.getAttribute('aria-pressed'),'true')};
+ await apply(data);
+ const legacy=structuredClone(data);
+ for(const [g,keys] of [[3,['godkarmachine-o-inary','press-disposer','doppler-octopus']],[7,['bulldozer-mechaniloid']]])for(const key of keys)delete legacy.records['mmxguide-x'+g+'-bosses-v1'][key];
+ for(let i=1;i<=8;i++)for(const g of [6,7])legacy.records['mmxguide-x'+g+'-collected-v1']['x'+g+'-safe-'+i]=5;
+ await item.click();await apply(legacy);
+ const all=structuredClone(data);
+ for(const entry of Object.values(all.records))for(const key of Object.keys(entry))entry[key]=true;
+ await apply(all);
+ assert.equal(await p.locator('[aria-pressed="true"]').count(),261);
+ await apply(data);
+ await context.setOffline(true);
+ await p.goto(url+'index.html?offline=1#x3');await p.reload();assert.equal(await p.locator('[aria-current="page"]').innerText(),'X3');
+ const reopened=await context.newPage();
+ await reopened.goto(url+'?offline=1#x7');
+ assert.equal(await reopened.locator('[aria-current="page"]').innerText(),'X7');
+ await reopened.close();
+ await p.goto(url+'?offline=1#x1');
+ for(const width of [320,375,1280]){
+ await p.setViewportSize({width,height:812});
+ for(let i=1;i<=8;i++){
+ await game(i);assert.equal(await item.getAttribute('aria-pressed'),'true');assert.equal(await boss.getAttribute('aria-pressed'),'true');
+ const bad=await p.evaluate(()=>{const panel=document.querySelector('.game-panel:not([hidden])');
+ return [...panel.querySelectorAll('img')].some(e=>!e.naturalWidth)||document.documentElement.scrollWidth>innerWidth||[...panel.querySelectorAll('.route')].some(s=>new Set([...s.querySelectorAll('.stage')].map(e=>e.offsetLeft)).size!==2)});
+ assert.equal(bad,false,'X'+i+' at '+width);
+ }}
+ await p.locator('.game-panel:not([hidden]) .fight-tip summary').first().click();
+ assert.equal(await p.locator('.fight-tip[open]').count(),1);
+ assert.deepEqual(errors,[]);console.log('PASS: 261 controls, export, restore, cancel, invalid and legacy backups, offline navigation, images, tips and two columns for X1–X8 at 320/375/1280.');
+ }finally{await browser.close()}
+}
+server.listen(0,'127.0.0.1',()=>run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));

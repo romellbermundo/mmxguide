@@ -8,191 +8,53 @@
 
 [🌐 Open the Live Field Guide](https://romellbermundo.github.io/mmxguide/) · [📦 Source Code](https://github.com/romellbermundo/mmxguide)
 
-![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-238636) ![HTML](https://img.shields.io/badge/Built%20with-HTML%20%26%20CSS-1769aa) ![Mobile First](https://img.shields.io/badge/Design-Mobile--First-00a6b2) ![Version](https://img.shields.io/badge/Version-2.1.0-64748b)
+![GitHub Pages](https://img.shields.io/badge/Hosting-GitHub%20Pages-238636) ![HTML](https://img.shields.io/badge/Built%20with-HTML%20%26%20CSS-1769aa) ![Mobile First](https://img.shields.io/badge/Design-Mobile--First-00a6b2) ![Version](https://img.shields.io/badge/Version-3.4.0-64748b)
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## Using the guide
 
-- [About the Field Guide](#-about-the-field-guide)
-- [How It Works](#-how-it-works)
-- [Key Features](#-key-features)
-- [Getting Started](#-getting-started)
-- [Publishing on GitHub Pages](#-publishing-on-github-pages)
-- [Project Structure](#-project-structure)
-- [Technology](#-technology)
-- [Design Philosophy](#-design-philosophy)
-- [Limitations and Game Notes](#-limitations-and-game-notes)
-- [Credits](#-credits)
-- [Version History](#-version-history)
+Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](https://romellbermundo.github.io/mmxguide/#x3). Read down the left column, then the right. Each card puts weapon advice first and stage pickups below it. Expand **Battle tip** for a tactic. The second section covers late and alternate encounters. **Cheats & secrets** lists the relevant platform or difficulty.
 
----
+Tap a portrait to mark a boss defeated or an item icon to mark a pickup. Tap again to undo. All checkmarks are optional. There are no completion percentages or rescue counters. The guide covers 64 regular Mavericks, 42 additional encounter cards and 155 item and upgrade checkmarks. The four mutually exclusive X3 enhancement chips are separate notes on their stages. Skip them all if you want Gold Armor.
 
-## 📖 About the Field Guide
+## Saving and restoring
 
-**Spend less time searching for answers and more time playing.**
+Progress stays in local storage on the current browser and device. Clearing site data removes it. Use **Backup & restore** to download one JSON file for all eight games. Keep a copy before changing browsers, reinstalling or restoring. A confirmed restore replaces all eight games. Canceling or selecting an incompatible file leaves progress unchanged.
 
-The **Mega Man X Field Guide** is a compact, mobile-first reference for *Mega Man X* (1993). It groups the eight Maverick weaknesses, four armor upgrades, and four Sub-Tanks by stage, with a few useful SNES secrets at the bottom.
+Version 1 backups from before the four extra fortress cards still work. Missing marks for those four bosses start unchecked. Retired X6 and X7 rescue counts are ignored. No account or cloud sync is involved.
 
-Built to be checked between stages, the guide favors immediate answers over long walkthroughs. No accounts, downloads, ads, or navigation through multiple pages are required.
+## Offline use
 
-The selector shows **X1–X8**, but **only X1 currently has guide content**. The remaining entries are intentionally disabled placeholders.
+Open the [live guide](https://romellbermundo.github.io/mmxguide/) online and wait for **Ready offline** in the footer. You can then reopen the guide and switch games without a connection. Browser storage can be evicted. Reopen online to refresh the cache. If installing from a browser menu or adding to the home screen, open the installed copy online once and restore a backup if its storage is separate.
 
----
+## Development and publishing
 
-## 🔄 How It Works
+The site is static HTML, CSS and JavaScript. No build is needed. Run `python3 -m http.server 8000` from the repository and open [localhost](http://localhost:8000/). Service workers need HTTPS or localhost. The manifest defines the installable app. Update the asset list and cache version in `sw.js` when shipping changes.
 
-```text
-OPEN THE FIELD GUIDE
-         │
-         ▼
-     SELECT X1
-         │
-         ▼
-   FIND WHAT YOU NEED
-         │
-    ┌────┼────────┬─────────┐
-    ▼    ▼        ▼         ▼
- BOSSES  ARMOR   SUB-TANKS  SECRETS
-    │    │        │         │
-    └────┴────────┴─────────┘
-         │
-         ▼
-   RETURN TO THE GAME
-```
+- Run `python3 scripts/validate_artwork.py` before publishing. For artwork work, follow [AGENTS.md](AGENTS.md) and [ASSET_MAP.md](ASSET_MAP.md).
+- To run the browser checks, use Node.js 20+ with Playwright and Chromium available. In a clean checkout run `npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium` and `node scripts/check-guide.cjs`. Optionally set `MMX_BROWSER` to an installed Chromium-based browser executable. The test serves a local copy and uses a temporary browser profile.
+- The test checks all 261 saved values, current and older backups, invalid files, canceled restores, offline reopens, images, tips and two-column layout at 320, 375 and 1280 CSS pixels.
+- Pushes to main run the GitHub Pages workflow, which validates the artwork before deployment. Review the deployed guide after publishing.
 
-The guide is a single static HTML file with embedded CSS. Information is grouped into eight stage cards, without menus, server requests, or application state to manage.
+## Gameplay references
 
----
+The routes are suggestions. Recommendations can depend on character, equipment, platform, difficulty and prior stage clears. The weakness line generally uses X’s weapons. A recommended attack can also be a practical fallback. A guide comparison does not replace play-testing each route.
 
-## ✨ Key Features
+| Game | Item locations | Boss tactics |
+| --- | --- | --- |
+| X1 | [Items](https://megaman.retropixel.net/mmx/1/items.php) | [Bosses](https://megaman.retropixel.net/mmx/1/bosses.php) |
+| X2 | [Items](https://megaman.retropixel.net/mmx/2/items.php) | [Bosses](https://megaman.retropixel.net/mmx/2/bosses.php) |
+| X3 | [Items](https://megaman.retropixel.net/mmx/3/items.php) | [Bosses](https://megaman.retropixel.net/mmx/3/bosses.php) |
+| X4 | [Items](https://megaman.retropixel.net/mmx/4/items.php) | [Bosses](https://megaman.retropixel.net/mmx/4/xbosses.php) |
+| X5 | [Items](https://megaman.retropixel.net/mmx/5/items.php) | [Bosses](https://megaman.retropixel.net/mmx/5/xbosses.php) |
+| X6 | [Items](https://megaman.retropixel.net/mmx/6/items.php) | [Bosses](https://megaman.retropixel.net/mmx/6/xbosses.php) |
+| X7 | [Items](https://megaman.retropixel.net/mmx/7/items.php) | [Bosses](https://megaman.retropixel.net/mmx/7/xbosses.php) |
+| X8 | [Items](https://megaman.retropixel.net/mmx/8/items.php) | [Bosses](https://megaman.retropixel.net/mmx/8/bosses.php) |
 
-### 🎯 Eight Maverick Stage Cards
-
-See a suggested boss order, the **boss that provides each weakness weapon**, and the collectibles in that stage in one place. **Chill Penguin** remains the recommended first fight using the X-Buster; Flame Mammoth supplies its elemental weakness.
-
-### 🛡️ Four Armor Capsules
-
-Find the **Legs, Helmet, Body, and Arms** upgrades with short stage-specific location hints.
-
-### ✅ Collectible Progress
-
-Tap an armor or Sub-Tank icon to overlay a checkmark directly on the pixel-art image without hiding it. Tap again to undo. Progress is saved locally in your browser using `localStorage`, without an account. Clearing browser site data resets selections.
-
-### 🔋 Four Sub-Tanks
-
-Locate the four Sub-Tanks in **Storm Eagle, Flame Mammoth, Armored Armadillo, and Spark Mandrill** stages.
-
-### 🔐 Cheats & Secrets
-
-Find the original SNES Sub-Tank password and an extra-life farming tip below the Maverick stage cards.
-
-### 📱 Mobile-First Layout
-
-A compact two-column stage-card layout places bosses 1–4 vertically in the left column and 5–8 vertically in the right, with each boss and its collectibles together. The page is optimized for quick reference, although a single-screen fit cannot be guaranteed on every device.
-
-### ⚡ Lightweight and Instant
-
-No JavaScript framework, backend, login, or build tooling. Just HTML, CSS, and a locally hosted WebP sprite sheet.
-
-### 🕹️ Series Selector
-
-X1–X8 are visible for future expansion. **X2–X8 are disabled** and do not contain playable guides or reference data yet.
-
----
-
-## 🚀 Getting Started
-
-### Option A — Use the website
-
-Visit **[Mega Man X Field Guide](https://romellbermundo.github.io/mmxguide/)** in your browser. No installation is required.
-
-### Option B — Run locally
-
-```bash
-git clone https://github.com/romellbermundo/mmxguide.git
-cd mmxguide
-```
-
-Open `index.html` in a browser. There are no packages to install or build commands to run.
-
----
-
-## 🌐 Publishing on GitHub Pages
-
-The project is designed for static hosting at:
-
-**https://romellbermundo.github.io/mmxguide/**
-
-To configure GitHub Pages:
-
-1. Open the repository's **Settings → Pages**.
-2. Under **Build and deployment**, select your preferred source: **GitHub Actions** or **Deploy from a branch**.
-3. If using **GitHub Actions**, the included `.github/workflows/deploy.yml` publishes the static site; check the **Actions** tab for a successful run.
-4. If using **Deploy from a branch**, select `main` and the repository root (`/root`).
-5. Open the live URL after publishing completes.
-
-**Deployment note:** The repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml`. It deploys on pushes to `main` or when run manually. The guide requires no compilation.
-
----
-
-## 🏗️ Project Structure
-
-```text
-mmxguide/
-├── .github/workflows/deploy.yml  # Automatic Pages deployment
-├── index.html                   # Content, layout, and embedded styles
-├── mmxguide-snes-sprites.webp   # SNES-style portrait and item sprite sheet
-└── README.md                    # Documentation and release history
-```
-
-Keeping the guide self-contained makes it easy to maintain, publish, and archive.
-
----
-
-## 🛠️ Technology
-
-| Layer | Technology |
-|---|---|
-| Structure | HTML5 |
-| Styling | CSS3 |
-| Layout | CSS Grid and responsive media queries |
-| Hosting | GitHub Pages |
-| Deployment | GitHub Actions |
-| Version control | Git and GitHub |
-| Build system | None required |
-| Dependencies | One local WebP sprite sheet |
-
----
-
-## 🎨 Design Philosophy
-
-**A field guide should never interrupt the mission.**
-
-The interface borrows its mood from classic science-fiction action games: alternating blue mission panels, cyan highlights, metallic borders, compact typography, and clear visual groupings.
-
-- **Speed over complexity:** The information is immediately visible.
-- **Mobile first:** Designed to consult while playing on another screen.
-- **Useful density:** Short hints replace lengthy walkthroughs.
-- **No unnecessary features:** No accounts, trackers, or elaborate navigation.
-- **Expandable foundation:** Additional games can be introduced when their guides are ready.
-
-*Small enough to stay out of the way. Useful enough to keep open.*
-
----
-
-## 🔒 Limitations and Game Notes
-
-- **X1 only:** X2–X8 are placeholders, not complete guides.
-- **No Heart Tank section:** Intentionally excluded from this compact reference.
-- **SNES-specific cheat:** The password targets the original SNES release and may not work in every port or collection.
-- **Backtracking:** Some upgrades require revisiting stages with abilities obtained later.
-- **Screen size:** Compact does not mean guaranteed zero scrolling.
-- **Unofficial fan project:** Not affiliated with or endorsed by Capcom.
-
----
+Sources include Mega Man XZ: The Maverick Hunters, [HonestGamers on Bubble Crab](https://www.honestgamers.com/guides/mega-man-x2/31/read/685.html), [Mega Man Wiki on X7 unlocks](https://megamanwiki.com/wiki/List_of_Reploids_in_Mega_Man_X7) and [MMHP on X8 difficulty](https://mmhp.net/GameHints/MMX8.html).
 
 ## 🙏 Credits
 
@@ -203,6 +65,17 @@ The interface borrows its mood from classic science-fiction action games: altern
 ---
 
 ## 🏷️ Version History
+
+### v3.4.0 — Gameplay review and backup compatibility
+
+- Named the X1 and X2 weapons, clarified pickup routes, added four X3 chip locations and expanded late-game tactics.
+- Explained X8 Easy mode restrictions and restored support for earlier version 1 backups.
+- Added offline and backup regression tests and refreshed the service worker cache.
+
+### v3.2–3.3 — Eight-game guide
+
+- Expanded stage cards, final encounters, optional tips and local checkmarks. Added offline support and backup transfer.
+- Removed rescue counters and aligned the final-stage cards in two columns.
 
 ### v3.1.0 — X1 Sigma Fortress bosses
 
