@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Fail CI when native-resolution X1 artwork or its HTML contract drifts."""
+"""Fail CI when X1-X8 artwork or its HTML contract drifts."""
 from pathlib import Path
 import hashlib
+import json
 import re
 import struct
 import sys
@@ -69,8 +70,6 @@ if len(icons) != html.count('class="collect-toggle"') or len(icons) != 155:
     errors.append("Every collectible must have a native-size image")
 for icon in set(icons):
     validate_png(icon, (22, 24))
-    if f'"./{icon}.png"' not in (ROOT / 'sw.js').read_text(encoding='utf-8'):
-        errors.append(f"Missing offline icon: {icon}")
 portrait_counts = {"x2": 14, "x3": 17, "x4": 13, "x5": 13, "x6": 12, "x7": 11, "x8": 11}
 for game in ("x1", *portrait_counts):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
@@ -97,7 +96,48 @@ if '.boss-art' not in html or '.item-art' not in html:
     errors.append("Native-size artwork CSS rules missing")
 if 'object-fit:contain' not in html:
     errors.append("Artwork must use contain, not crop")
+
+# Check the files actually used by the page and installed app against the precache.
+worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+precache = worker.split("const assets = [", 1)[-1].split("];", 1)[0]
+cached = set(re.findall(r'"[.]/([^"]+)"', precache))
+required = set(re.findall(r'(?:src|href)="[.]/([^"]+[.](?:png|webp))"', html))
+manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+for size in (180, 192, 512):
+    name = f"guide-{size}"
+    validate_png(name, (size, size))
+    required.add(name + ".png")
+    if size != 512 and f'href="./{name}.png"' not in html:
+        errors.append(f"Missing page icon: {name}")
+    if size != 180 and not any(icon.get("src") == f"./{name}.png" and
+                               icon.get("sizes") == f"{size}x{size}"
+                               for icon in manifest.get("icons", [])):
+        errors.append(f"Missing manifest icon: {name}")
+
+seen = {}
+def check_unique(filename):
+    path = ROOT / filename
+    if not path.is_file():
+        errors.append(f"Missing artwork: {filename}")
+        return
+    digest = hashlib.sha256(path.read_bytes()).digest()
+    if digest in seen:
+        errors.append(f"Duplicate artwork: {filename} and {seen[digest]}")
+    seen[digest] = filename
+
+for portrait in re.findall(r'class="boss-art" src="[.]/([a-z0-9-]+[.]png)"', html):
+    check_unique(portrait)
+for number in range(1, 9):
+    filename = f"banner-x{number}.webp"
+    required.add(filename)
+    check_unique(filename)
+    binding = f'src="./{filename}" alt="" width="1296" height="432" data-banner="x{number}"'
+    if html.count(binding) != 1:
+        errors.append(f"Missing or mismatched banner: {filename}")
+for filename in sorted(required - cached):
+    errors.append(f"Missing offline artwork: {filename}")
+
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 17 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 11 X7 bosses, 11 X8 bosses, 155 collectible icons, 16 pickups each in X1 and X2; native PNG dimensions verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 17 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 11 X7 bosses, 11 X8 bosses, 155 collectible icons, 16 pickups each in X1 and X2; native PNG dimensions, 8 banner bindings, app icons and offline coverage verified.")
