@@ -58,6 +58,20 @@ async function run(){
    if(width===375) await p.screenshot({path:process.env.MMX_PREVIEW+'/cards-x'+i+'.png',fullPage:true});
    await p.locator('header').screenshot({path:process.env.MMX_PREVIEW+'/x'+i+'-'+width+'.png'});
  }
+ // The invisible touch area must work all the way to its edges.
+ const missed=await p.locator('.game-panel:not([hidden]) .tip-key').evaluateAll(buttons=>{
+   const misses=[];
+   for(const key of buttons){
+     key.scrollIntoView({block:'center',behavior:'instant'});
+     const r=key.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+     for(const [dx,dy] of [[-16,0],[16,0],[0,-16],[0,16]]){
+       if(document.elementFromPoint(x+dx,y+dy)!==key) misses.push([key.title,dx,dy]);
+     }
+   }
+   window.scrollTo({top:0,behavior:'instant'});
+   return misses;
+ });
+ assert.deepEqual(missed,[],'Tap edges at '+width+' on X'+i+': '+JSON.stringify(missed));
  const bad=await p.evaluate(()=>{const panel=document.querySelector('.game-panel:not([hidden])');
  return [...panel.querySelectorAll('img')].some(e=>!e.naturalWidth)||document.documentElement.scrollWidth>innerWidth||[...panel.querySelectorAll('.route')].some(s=>new Set([...s.querySelectorAll('.stage')].map(e=>e.offsetLeft)).size!==2)});
  assert.equal(bad,false,'X'+i+' at '+width);

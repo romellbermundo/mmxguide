@@ -1,5 +1,5 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '24';
+const version = prefix + '25';
 const assets = [
   "./banner-x1.webp",
   "./banner-x2.webp",
