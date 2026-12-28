@@ -55,6 +55,7 @@ async function run(){
  await banner.evaluate(el=>el.decode());
  assert.equal(await banner.evaluate(el=>el.naturalWidth),1296);
  if(process.env.MMX_PREVIEW && (width===375 || i===4)){
+   if(width===375) await p.screenshot({path:process.env.MMX_PREVIEW+'/cards-x'+i+'.png',fullPage:true});
    await p.locator('header').screenshot({path:process.env.MMX_PREVIEW+'/x'+i+'-'+width+'.png'});
  }
  const bad=await p.evaluate(()=>{const panel=document.querySelector('.game-panel:not([hidden])');
