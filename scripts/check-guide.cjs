@@ -44,7 +44,7 @@ async function run(){
  assert.equal(await reopened.locator('[aria-current="page"]').innerText(),'X7');
  await reopened.close();
  await p.goto(url+'?offline=1#x1');
- for(const width of [320,375,1280]){
+ for(const width of [320,360,375,390,412,1280]){
  await p.setViewportSize({width,height:812});
  for(let i=1;i<=8;i++){
  await game(i);assert.equal(await item.getAttribute('aria-pressed'),'true');assert.equal(await boss.getAttribute('aria-pressed'),'true');
@@ -54,6 +54,9 @@ async function run(){
  assert.equal(await banner.getAttribute('src'),'./banner-x'+i+'.webp');
  await banner.evaluate(el=>el.decode());
  assert.equal(await banner.evaluate(el=>el.naturalWidth),1296);
+ if(process.env.MMX_PREVIEW && width===320){
+   await p.screenshot({path:process.env.MMX_PREVIEW+'/small-x'+i+'.png',fullPage:true});
+ }
  if(process.env.MMX_PREVIEW && (width===375 || i===4)){
    if(width===375) await p.screenshot({path:process.env.MMX_PREVIEW+'/cards-x'+i+'.png',fullPage:true});
    await p.locator('header').screenshot({path:process.env.MMX_PREVIEW+'/x'+i+'-'+width+'.png'});
@@ -72,6 +75,11 @@ async function run(){
    return misses;
  });
  assert.deepEqual(missed,[],'Tap edges at '+width+' on X'+i+': '+JSON.stringify(missed));
+ const portraitErrors=await p.locator('.game-panel:not([hidden]) .boss-art').evaluateAll(images=>images.filter(img=>{
+   const css=getComputedStyle(img);
+   return css.borderRadius!=='3px'||css.boxShadow==='none'||css.width!=='28px'||css.height!=='31px'||css.objectFit!=='contain';
+ }).map(img=>img.getAttribute('src')));
+ assert.deepEqual(portraitErrors,[],'Portrait framing on X'+i+' at '+width);
  const bad=await p.evaluate(()=>{const panel=document.querySelector('.game-panel:not([hidden])');
  return [...panel.querySelectorAll('img')].some(e=>!e.naturalWidth)||document.documentElement.scrollWidth>innerWidth||[...panel.querySelectorAll('.route')].some(s=>new Set([...s.querySelectorAll('.stage')].map(e=>e.offsetLeft)).size!==2)});
  assert.equal(bad,false,'X'+i+' at '+width);
@@ -93,7 +101,7 @@ async function run(){
    }
    assert.equal(await boss.getAttribute('aria-pressed'),'true');
  }
- assert.deepEqual(errors,[]);console.log('PASS: 261 controls, export, restore, cancel, invalid and legacy backups, offline navigation, images, tips and two columns for X1–X8 at 320/375/1280.');
+ assert.deepEqual(errors,[]);console.log('PASS: 261 controls, export, restore, cancel, invalid and legacy backups, offline navigation, images, tips and two columns for X1–X8 at 320/360/375/390/412/1280.');
  }finally{await browser.close()}
 }
 server.listen(0,'127.0.0.1',()=>run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));
