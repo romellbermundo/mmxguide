@@ -1,5 +1,5 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '20';
+const version = prefix + '21';
 const assets = [
   "./x3-godkarmachine-o-inary.png",
   "./x3-press-disposer.png",
