@@ -1,6 +1,14 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '21';
+const version = prefix + '22';
 const assets = [
+  "./banner-x1.webp",
+  "./banner-x2.webp",
+  "./banner-x3.webp",
+  "./banner-x4.webp",
+  "./banner-x5.webp",
+  "./banner-x6.webp",
+  "./banner-x7.webp",
+  "./banner-x8.webp",
   "./x3-godkarmachine-o-inary.png",
   "./x3-press-disposer.png",
   "./x3-doppler-octopus.png",

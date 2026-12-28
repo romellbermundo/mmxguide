@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://localhost').pathname.split('/').pop()||'index.html';
  if(!/^[a-z0-9.-]+$/i.test(name)||!fs.existsSync(path.join(root,name))||!fs.statSync(path.join(root,name)).isFile()){res.writeHead(404);return res.end()}
- res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
+ res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',webp:'image/webp',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
  res.end(fs.readFileSync(path.join(root,name)));
 });
 async function run(){
@@ -48,6 +48,15 @@ async function run(){
  await p.setViewportSize({width,height:812});
  for(let i=1;i<=8;i++){
  await game(i);assert.equal(await item.getAttribute('aria-pressed'),'true');assert.equal(await boss.getAttribute('aria-pressed'),'true');
+ const banner=p.locator('header img:visible');
+ assert.equal(await banner.count(),1);
+ assert.equal(await banner.getAttribute('data-banner'),'x'+i);
+ assert.equal(await banner.getAttribute('src'),'./banner-x'+i+'.webp');
+ await banner.evaluate(el=>el.decode());
+ assert.equal(await banner.evaluate(el=>el.naturalWidth),1296);
+ if(process.env.MMX_PREVIEW && (width===375 || i===4)){
+   await p.locator('header').screenshot({path:process.env.MMX_PREVIEW+'/x'+i+'-'+width+'.png'});
+ }
  const bad=await p.evaluate(()=>{const panel=document.querySelector('.game-panel:not([hidden])');
  return [...panel.querySelectorAll('img')].some(e=>!e.naturalWidth)||document.documentElement.scrollWidth>innerWidth||[...panel.querySelectorAll('.route')].some(s=>new Set([...s.querySelectorAll('.stage')].map(e=>e.offsetLeft)).size!==2)});
  assert.equal(bad,false,'X'+i+' at '+width);

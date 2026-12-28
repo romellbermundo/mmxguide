@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091425"><meta name="description" content="Compact Mega Man X1–X8 boss weaknesses, armor upgrades, Sub-Tanks and secrets."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./guide-180.png"><link rel="icon" href="./guide-192.png"><title>Mega Man X · Field Guide</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091425"><meta name="description" content="Compact Mega Man X1–X8 boss weaknesses, armor upgrades, Sub-Tanks and secrets."><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./guide-180.png"><link rel="icon" href="./guide-192.png"><title>Mega Man X · Pocket Field Guide X1–X8</title>
 <style>
 :root{color-scheme:dark;--bg:#091425;--panel:#12243a;--line:#2b4863;--text:#edf6ff;--muted:#abc0d4;--cyan:#83e9f0;--gold:#f3d087}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#173c57 0%,var(--bg) 65%);color:var(--text);font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:820px;margin:auto;padding:10px 10px 14px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:1.2rem;letter-spacing:.06em;margin:0}h1 b{color:var(--cyan)}.subtitle{font-size:.67rem;color:var(--muted);margin:2px 0 0}.tag{color:var(--cyan);font-size:.65rem;border:1px solid #377b8a;border-radius:20px;padding:4px 8px;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:9px 0}.tab{padding:6px 0;background:#102238;color:#8198ad;border:1px solid var(--line);border-radius:6px;font-size:.72rem;font-weight:750}.tab[aria-current=page]{background:#21677b;border-color:#74d4e3;color:#fff}.tab:disabled{opacity:.55}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:9px 0 5px}h2{font-size:.76rem;letter-spacing:.055em;margin:0;color:#d8f6fb}.section-head small{font-size:.64rem;color:var(--muted)}.cheats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cheat,.boss,.part{background:linear-gradient(135deg,#172c43,#102137);border:1px solid var(--line);border-radius:8px;min-width:0}.cheat{padding:7px 8px}.cheat strong,.part strong{display:block;color:var(--cyan);font-size:.72rem}.cheat span,.part span{display:block;color:#d7e4f1;font-size:.69rem;margin-top:2px}.cheat code{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.04em}.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.boss{display:flex;align-items:center;gap:6px;padding:6px}.number{display:grid;place-items:center;flex:0 0 21px;height:22px;border:1px solid #367b95;background:#214c62;border-radius:5px;color:#c6fbff;font-size:.7rem;font-weight:800}.boss strong{display:block;font-size:.72rem}.boss span{display:block;font-size:.65rem;color:var(--muted);margin-top:2px}.boss em{color:var(--gold);font-style:normal}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.part{padding:7px 8px}.part span{font-size:.68rem}.part small{display:block;color:var(--muted);font-size:.65rem;margin-top:3px}.footnote{font-size:.64rem;color:var(--muted);margin:8px 0 0}footer{text-align:center;font-size:.62rem;color:#829bb2;margin-top:9px}a{color:var(--cyan)}@media(min-width:650px){.wrap{padding:16px}.route{grid-template-columns:repeat(4,minmax(0,1fr))}.items{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:340px){.wrap{padding:7px}.tabs{gap:2px}.tab{font-size:.65rem}.boss{gap:4px;padding:5px 4px}.boss strong{font-size:.67rem}.boss span{font-size:.61rem}.part,.cheat{padding:6px}.cheat code{font-size:.7rem}}@media(max-height:740px){.wrap{padding-top:6px}.tabs{margin:6px 0}.section-head{margin:6px 0 4px}.cheat,.part{padding:5px 7px}.boss{padding:5px}.footnote{margin-top:5px}footer{margin-top:5px}}.part{position:relative;padding-left:46px;min-height:58px}.cheat{position:relative;padding-left:45px;min-height:55px}
@@ -178,8 +178,68 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
 .tip-key[aria-expanded="true"]::before{content:"−";color:#061c40;background:#95d4ff;border-color:#b2e1ff}
 .strategy{margin:5px 0 0;padding:6px 8px;background:#091a30;border-left:2px solid #74cadd;border-radius:3px;color:#eaf5ff;font-size:.78rem;line-height:1.4}
 </style>
+<style>
+/* Game header. Keep the wordmark sharp at every card width. */
+.masthead{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.95;box-sizing:border-box;padding:0 0 0 2%;border:1px solid #477899;border-radius:9px;background:#040f2c}
+.masthead .scene{position:absolute;inset:0 0 0 20%;z-index:-2}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.scene img[hidden]{display:none}
+.masthead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#05112f 0%,#071a40 16%,#061535e6 29%,#05122f9c 38%,transparent 54%),linear-gradient(0deg,#030e2855,transparent 17%)}
+.masthead::after{bottom:0;height:2px;width:57%;background:linear-gradient(90deg,#1680d1,#8afaff 34%,transparent)}
+.masthead h1{width:43%;text-shadow:none;line-height:0}
+.wordmark{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px #030b22)}
+.masthead .tag{position:absolute;right:0;bottom:0;background:#03122bed;color:#effcff;font:900 italic clamp(10px,2.6vw,16px)/1 system-ui,sans-serif;letter-spacing:.06em;border:0;border-radius:0;padding:.36em .58em .38em 1.1em;clip-path:polygon(.6em 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 1px #73d9ff}
+</style>
 </head><body><main class="wrap">
-<header><div><h1>MEGA MAN <b>X</b></h1><p class="subtitle">Pocket Field Guide · X1–X8</p></div><span class="tag">X1–X8</span></header>
+<header class="masthead">
+  <div class="scene" aria-hidden="true">
+    <img src="./banner-x1.webp" alt="" width="1296" height="432" data-banner="x1" fetchpriority="high">
+    <img src="./banner-x2.webp" alt="" width="1296" height="432" data-banner="x2" hidden fetchpriority="low">
+    <img src="./banner-x3.webp" alt="" width="1296" height="432" data-banner="x3" hidden fetchpriority="low">
+    <img src="./banner-x4.webp" alt="" width="1296" height="432" data-banner="x4" hidden fetchpriority="low">
+    <img src="./banner-x5.webp" alt="" width="1296" height="432" data-banner="x5" hidden fetchpriority="low">
+    <img src="./banner-x6.webp" alt="" width="1296" height="432" data-banner="x6" hidden fetchpriority="low">
+    <img src="./banner-x7.webp" alt="" width="1296" height="432" data-banner="x7" hidden fetchpriority="low">
+    <img src="./banner-x8.webp" alt="" width="1296" height="432" data-banner="x8" hidden fetchpriority="low">
+  </div>
+  <h1 aria-label="Mega Man X Pocket Field Guide X1–X8"><svg class="wordmark" viewBox="0 0 286 135" aria-hidden="true" focusable="false">
+<defs>
+  <linearGradient id="chrome" x2="0" y2="1">
+    <stop stop-color="#fff"/><stop offset=".42" stop-color="#c5f6ff"/><stop offset=".47" stop-color="#5cd7ff"/><stop offset="1" stop-color="#1683eb"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".15" y2="1">
+    <stop stop-color="#fffbd2"/><stop offset=".37" stop-color="#ffe55b"/><stop offset=".56" stop-color="#ffb219"/><stop offset="1" stop-color="#fa5d15"/>
+  </linearGradient>
+  <path id="letter-m" d="M0 39V0H14L22 17L30 0H44V39H32V18L24 34H19L12 18V39Z"/>
+  <path id="letter-a" fill-rule="evenodd" d="M0 39L12 0H32L44 39H30L28 32H15L13 39ZM18 23H26L22 9Z"/>
+  <g id="mega" transform="translate(32 12) skewX(-12)">
+    <use href="#letter-m"/>
+    <path d="M48 0H83L80 9H60V15H79V23H60V30H82L79 39H48Z"/>
+    <path d="M96 0H127L124 10H101L99 12V28L101 30H113V24H106V16H126V39H94L86 31V9Z"/>
+    <use href="#letter-a" x="128"/>
+  </g>
+  <g id="man" transform="translate(22 56) skewX(-12) scale(1.18 1.07)">
+    <use href="#letter-m"/>
+    <use href="#letter-a" x="46"/>
+    <path d="M92 39V0H106L122 21V0H135V39H122L105 18V39Z"/>
+  </g>
+  <path id="x-mark" d="M182 8L219 13L230 36L256 5L284 2L244 51L266 104L230 97L218 71L192 101L159 106L204 54Z"/>
+</defs>
+<g stroke-linejoin="round">
+  <g stroke="#032756" stroke-width="9" fill="#032756" transform="translate(0 3)"><use href="#mega"/><use href="#man"/></g>
+  <g stroke="#cbf7ff" stroke-width="1.35" fill="url(#chrome)"><use href="#mega"/><use href="#man"/></g>
+  <use href="#x-mark" stroke="#041331" stroke-width="9" transform="translate(0 2)"/>
+  <use href="#x-mark" stroke="#fff0a7" stroke-width="2.4" fill="url(#gold)"/>
+  <path d="M185 10L216 16L225 42L210 51Z" fill="#fff9c2" opacity=".75"/>
+  <path d="M162 104L223 54L193 97Z" fill="#ffe76c"/>
+  <path d="M225 54L263 101L234 94Z" fill="#ff9223"/>
+  <path d="M208 54L227 39L241 53L221 68Z" fill="#112453" stroke="#fff594" stroke-width="2"/>
+  <path d="M215 54L226 44L235 53L222 62Z" fill="#f63330"/><path d="M215 54L226 44L223 53Z" fill="white"/>
+</g>
+<text x="10" y="130" textLength="263" lengthAdjust="spacingAndGlyphs" fill="#e1f8ff" style="font:800 18px system-ui,sans-serif;letter-spacing:1.2px">POCKET FIELD GUIDE · X1–X8</text>
+</svg></h1>
+  <span class="tag" aria-hidden="true">X1</span>
+</header>
 <nav class="tabs" aria-label="Select Mega Man X game"><button class="tab" aria-current="page" type="button" data-select-game="x1">X1</button><button class="tab" type="button" data-select-game="x2">X2</button><button class="tab" type="button" data-select-game="x3">X3</button><button class="tab" type="button" data-select-game="x4">X4</button><button class="tab" type="button" data-select-game="x5">X5</button><button class="tab" type="button" data-select-game="x6">X6</button><button class="tab" type="button" data-select-game="x7">X7</button><button class="tab" type="button" data-select-game="x8">X8</button></nav>
 <p id="save-note" hidden>Browser storage unavailable. Changes may only last for this visit.</p>
 <div class="game-panel" data-game="x1"><div class="section-head"><h2>01 / MAVERICK STAGE GUIDE</h2></div>
@@ -512,6 +572,9 @@ h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
   function selectGame(game) {
     document.querySelectorAll('.game-panel').forEach(panel => { panel.hidden = panel.dataset.game !== game; });
     gameButtons.forEach(button => { if (button.dataset.selectGame === game) button.setAttribute('aria-current','page'); else button.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-banner]').forEach(image => {
+      image.hidden = image.dataset.banner !== game;
+    });
     document.querySelector('.tag').textContent = game.toUpperCase();
     if (location.hash !== '#' + game) history.replaceState(null, '', '#' + game);
   }
