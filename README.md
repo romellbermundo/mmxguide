@@ -16,7 +16,7 @@
 
 ## Using the guide
 
-Each game has a separate illustrated header and uses an unofficial HD adaptation of the PlayStation-era Mega Man X lettering with the installment number removed. Mega Man X belongs to Capcom. Each illustration is composed for a 1296 × 432 horizontal banner in the guide. The eight AI-generated fan illustrations are inspired by the games and are unofficial. The offline cache includes all eight WebP banners.
+Each game has a separate illustrated header and uses an unofficial [vector adaptation](./mega-man-x.svg) of the PlayStation-era Mega Man X lettering with the installment number removed. Mega Man X belongs to Capcom. Each illustration is composed for a 1296 × 432 horizontal banner in the guide. The eight AI-generated fan illustrations are inspired by the games and are unofficial. The offline cache includes all eight WebP banners.
 
 Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](https://romellbermundo.github.io/mmxguide/#x3). Read down the left column, then the right. Each card puts weapon advice first and stage pickups below it. Tap the blue **?** beside a weapon to reveal that boss’s strategy. Tap the minus button to close it. The second section covers late and alternate encounters. **Cheats & secrets** lists the relevant platform or difficulty.
 

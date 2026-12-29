@@ -1,0 +1,57 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1144 400" width="1144" height="400" role="img" aria-label="Mega Man X">
+  <defs>
+    <linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="0" y1="145" x2="13" y2="275">
+      <stop stop-color="#0052a9"/><stop offset=".18" stop-color="#008ce9"/>
+      <stop offset=".43" stop-color="#50ceff"/><stop offset=".54" stop-color="#c5f7ff"/>
+      <stop offset=".69" stop-color="#35b4fc"/><stop offset=".83" stop-color="#0074cb"/>
+      <stop offset="1" stop-color="#003980"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1=".65" x2="1" y2=".35">
+      <stop stop-color="#ce6e08"/><stop offset=".35" stop-color="#ffc721"/>
+      <stop offset=".48" stop-color="#fff780"/><stop offset=".63" stop-color="#ffbc00"/>
+      <stop offset=".84" stop-color="#fff235"/><stop offset="1" stop-color="#f68a00"/>
+    </linearGradient>
+    <linearGradient id="foil" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#fffae1"/>
+      <stop offset=".52" stop-color="#d4d7dc"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="copper">
+      <stop stop-color="#762200"/><stop offset=".45" stop-color="#ff6822"/>
+      <stop offset="1" stop-color="#ffcb53"/>
+    </linearGradient>
+    <path id="cross" d="M775 35H877L851 46 877 136 1001 43 994 35H1080L900 202 952 355 966 366H874L885 358 847 235 722 357 732 366H635L823 211 785 42Z"/>
+    <path id="blade" d="M58 325 281 156 254 116H390L366 151 409 116H592V145L620 115H925L867 159 836 241 289 299 311 262 267 301 200 309 236 252 153 315Z"/>
+  </defs>
+  <g transform="translate(14 5) scale(.975)">
+  <!-- Etched backplate -->
+  <path fill="#1d1111" stroke="#070406" stroke-width="12" d="M170 323 299 100H485L519 73H598L620 50H955L999 142V242L971 265V322H891L788 384 741 359H472L456 341H344L325 324Z"/>
+  <g stroke="url(#copper)" fill="none" stroke-width="5">
+    <path d="M210 323H425L440 276M332 323L348 340H529V273M355 323V307H392L400 287M476 340H500V358M449 282V304H529M509 316V332M518 316V332M529 331H609V320M620 319V331H708M529 297H565V286H582M548 298V310L557 320H585L598 309M568 332V370L549 386M568 356H758L767 365H785M645 289H672L684 300H788V320H863M647 299H670L680 310H772M635 266H664L680 280H756M777 333H868M816 333V320M290 110L310 99H393L413 119M409 99H526L553 126M518 74H591L602 65H766L781 50H967M526 75L553 100H640V89H789M606 66V99M669 65V78H756V66M615 50H748L754 44M864 65H957M896 65V92H937M969 193V164L995 144M936 218H920M968 247V255H948L933 280M934 313L959 262H972V298L965 305H944M962 284V308"/>
+    <path d="M615 257a32 32 0 1 1-1 0M615 265a24 24 0 1 1-1 0M787 382a29 29 0 1 1 57-9M795 378a21 21 0 1 1 41-5M968 190a28 28 0 1 1-1 0M968 197a21 21 0 1 1-1 0M968 204a14 14 0 1 1-1 0"/>
+  </g>
+  <!-- Gold X and its bevels -->
+  <g stroke-linejoin="miter" stroke-miterlimit="5" fill="url(#gold)">
+    <use xlink:href="#cross" stroke="#040306" stroke-width="54"/>
+    <use xlink:href="#cross" stroke="url(#foil)" stroke-width="34"/>
+    <use xlink:href="#cross" stroke="#994600" stroke-width="15"/>
+    <use xlink:href="#cross" stroke="#fff9bd" stroke-width="6"/>
+  </g>
+  <path fill="#9b5100" opacity=".55" d="M800 102H966L904 177 855 269 749 280 824 211Z"/>
+  <!-- Swept black badge -->
+  <g stroke-linejoin="miter" stroke-miterlimit="6" fill="#030308">
+    <use xlink:href="#blade" stroke="#020205" stroke-width="36"/>
+    <use xlink:href="#blade" stroke="white" stroke-width="18"/>
+    <use xlink:href="#blade"/>
+  </g>
+  <!-- Outlined lettering -->
+  <g fill="url(#steel)" stroke="white" stroke-width="3.5" stroke-linejoin="miter" stroke-miterlimit="4" paint-order="stroke" fill-rule="evenodd">
+    <path d="M105 307 305 156 284 130H360L285 242 416 130H439L345 278 318 281 390 170 259 287 228 291 310 171 144 302Z"/>
+    <path d="M359 277 451 130H523L492 154 450 156 431 187 470 184 455 210 416 213 397 244 446 240V266Z"/>
+    <path d="M455 266V239L503 157 538 130H579V149L566 173 547 174 561 154 524 155 476 236 516 233 529 210 516 187 559 185 535 230 512 260Z"/>
+    <path d="M526 259 624 129H654L604 251 580 253 592 230 567 232 551 256ZM584 206 603 205 626 150Z"/>
+    <path d="M611 250 679 128H704L672 213 730 128H755L698 241 682 243 722 162 665 245 648 247 674 165 630 248Z"/>
+    <path d="M705 241 776 127H802L765 235 747 236 753 217 734 218 724 239ZM748 195 763 194 782 143Z"/>
+    <path d="M772 234 822 127H839L829 197 859 127H889L866 144 827 229 811 231 821 161 790 232Z"/>
+  </g>
+  </g>
+</svg>

@@ -101,7 +101,7 @@ if 'object-fit:contain' not in html:
 worker = (ROOT / "sw.js").read_text(encoding="utf-8")
 precache = worker.split("const assets = [", 1)[-1].split("];", 1)[0]
 cached = set(re.findall(r'"[.]/([^"]+)"', precache))
-required = set(re.findall(r'(?:src|href)="[.]/([^"]+[.](?:png|webp))"', html))
+required = set(re.findall(r'(?:src|href)="[.]/([^"]+[.](?:png|webp|svg))"', html))
 manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
 for size in (180, 192, 512):
     name = f"guide-{size}"

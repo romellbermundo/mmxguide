@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{
  const name=new URL(req.url,'http://localhost').pathname.split('/').pop()||'index.html';
  if(!/^[a-z0-9.-]+$/i.test(name)||!fs.existsSync(path.join(root,name))||!fs.statSync(path.join(root,name)).isFile()){res.writeHead(404);return res.end()}
- res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',webp:'image/webp',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
+ res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',svg:'image/svg+xml',webp:'image/webp',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
  res.end(fs.readFileSync(path.join(root,name)));
 });
 async function run(){
@@ -44,6 +44,17 @@ async function run(){
  assert.equal(await reopened.locator('[aria-current="page"]').innerText(),'X7');
  await reopened.close();
  await p.goto(url+'?offline=1#x1');
+ const logoPath=await p.locator('.wordmark image').getAttribute('href');
+ assert.equal(logoPath,'./mega-man-x.svg');
+ await p.evaluate(async src=>{
+   const img=new Image();
+   img.src=src;
+   await img.decode();
+   if(img.naturalWidth!==1144||img.naturalHeight!==400) throw Error('Offline SVG dimensions');
+   const xml=await (await fetch(src)).text();
+   const svg=new DOMParser().parseFromString(xml,'image/svg+xml');
+   if(!svg.querySelector('path')||svg.querySelector('text,image,parsererror')) throw Error('Expected pure vector logo');
+ },logoPath);
  for(const width of [320,360,375,390,412,1280]){
  await p.setViewportSize({width,height:812});
  for(let i=1;i<=8;i++){
