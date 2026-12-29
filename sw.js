@@ -1,6 +1,7 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '26';
+const version = prefix + '27';
 const assets = [
+  "./mega-man-x.png",
   "./banner-x1.webp",
   "./banner-x2.webp",
   "./banner-x3.webp",
