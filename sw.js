@@ -1,5 +1,5 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '31';
+const version = prefix + '32';
 const assets = [
   "./secret-ryu.png",
   "./secret-ken.png",
@@ -173,7 +173,9 @@ const home = absolute('./index.html');
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(version);
-    await cache.addAll(assets.map(path => new Request(absolute(path), {cache:'reload'})));
+    // Reuse fresh HTTP responses on first install. Refresh every file on upgrades.
+    const policy = self.registration.active ? 'reload' : 'default';
+    await cache.addAll(assets.map(path => new Request(absolute(path), {cache:policy})));
     await self.skipWaiting();
   })());
 });
@@ -188,6 +190,12 @@ self.addEventListener('activate', event => {
 
 async function loadGuide(request, key) {
   const cache = await caches.open(version);
+  // Each release installs a full set before activation. Explicit refreshes
+  // and versioned links still check the server, with the saved copy as fallback.
+  if (request.cache !== 'reload' && request.cache !== 'no-cache' && !new URL(request.url).searchParams.has('v')) {
+    const hit = await cache.match(key);
+    if (hit) return hit;
+  }
   try {
     const response = await fetch(request);
     if (response.ok && !response.redirected) {

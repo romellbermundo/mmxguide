@@ -13,7 +13,20 @@ async function run(){
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
  const url='http://127.0.0.1:'+server.address().port+'/mmxguide/';
  await p.goto(url);
+ const initial=await p.evaluate(()=>performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname));
+ assert.equal(initial.filter(n=>n.endsWith('.webp')).length,1,'Only one banner on first visit');
+ assert.ok(!initial.some(n=>/\/x[2-8]-.*\.png$/.test(n)),'No hidden boss images at startup');
  await p.evaluate(()=>navigator.serviceWorker.ready);
+ await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
+ const toggleAll=()=>p.locator('.boss-clear,.collect-toggle').evaluateAll(nodes=>nodes.forEach(n=>n.click()));
+ await toggleAll();
+ await p.reload();
+ assert.equal(await p.locator('[aria-pressed="true"]').count(),261);
+ await toggleAll();
+ await p.reload();
+ assert.equal(await p.locator('[aria-pressed="true"]').count(),0);
+ await p.evaluate(()=>{location.hash='x6'});
+ await p.locator('[data-select-game="x6"][aria-current="page"]').waitFor();
  const game=i=>p.locator('[data-select-game="x'+i+'"]').click();
  const boss=p.locator('.game-panel:not([hidden]) .boss-clear').first(),item=p.locator('.game-panel:not([hidden]) .collect-toggle').first();
  for(let i=1;i<=8;i++){await game(i);await boss.click();await item.click()}
@@ -48,6 +61,7 @@ async function run(){
  assert.equal(await banner.getAttribute('data-banner'),'x'+i);
  assert.equal(await banner.getAttribute('src'),'./banner-x'+i+'.webp');
  await banner.evaluate(el=>el.decode());
+ await p.locator('.game-panel:not([hidden]) img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
  assert.equal(await banner.evaluate(el=>el.naturalWidth),1296);
  if(process.env.MMX_PREVIEW && width===320){
    await p.screenshot({path:process.env.MMX_PREVIEW+'/small-x'+i+'.png',fullPage:true});
