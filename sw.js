@@ -1,6 +1,22 @@
 const prefix = 'mmxguide-offline-';
-const version = prefix + '30';
+const version = prefix + '31';
 const assets = [
+  "./secret-ryu.png",
+  "./secret-ken.png",
+  "./secret-light.png",
+  "./secret-zero.png",
+  "./secret-ultimate.png",
+  "./secret-black-zero.png",
+  "./secret-glide.png",
+  "./secret-white-axl.png",
+  "./secret-gold.png",
+  "./secret-x.png",
+  "./secret-alia.png",
+  "./secret-ultimate-x8.png",
+  "./secret-pc.png",
+  "./secret-colony.png",
+  "./secret-saber.png",
+  "./secret-metal.png",
   "./mega-man-x.svg",
   "./banner-x1.webp",
   "./banner-x2.webp",

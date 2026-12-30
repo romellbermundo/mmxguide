@@ -22,15 +22,9 @@ Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](http
 
 Tap a portrait to mark a boss defeated or an item icon to mark a pickup. Tap again to undo. All checkmarks are optional. There are no completion percentages or rescue counters. The guide covers 64 regular Mavericks, 42 additional encounter cards and 155 item and upgrade checkmarks. The four mutually exclusive X3 enhancement chips are separate notes on their stages. Skip them all if you want Gold Armor.
 
-## Saving and restoring
+## Cheats and secrets
 
-Progress stays in local storage on the current browser and device. Clearing site data removes it. Use **Backup & restore** to download one JSON file for all eight games. Keep a copy before changing browsers, reinstalling or restoring. A confirmed restore replaces all eight games. Canceling or selecting an incompatible file leaves progress unchanged.
-
-Version 1 backups from before the four extra fortress cards still work. Missing marks for those four bosses start unchecked. Retired X6 and X7 rescue counts are ignored. No account or cloud sync is involved.
-
-## Offline use
-
-Open the [live guide](https://romellbermundo.github.io/mmxguide/) online and wait for **Ready offline** in the footer. You can then reopen the guide and switch games without a connection. Browser storage can be evicted. Reopen online to refresh the cache. If installing from a browser menu or adding to the home screen, open the installed copy online once and restore a backup if its storage is separate.
+Each entry pairs a portrait or item icon with its instructions. The guide caches these images for offline use along with the stage cards. Optional checkmarks stay in this browser on this device. Clearing site data removes them.
 
 ## Development and publishing
 
@@ -38,7 +32,7 @@ The site is static HTML, CSS and JavaScript. No build is needed. Run `python3 -m
 
 - Run `python3 scripts/validate_artwork.py` before publishing. For artwork work, follow [AGENTS.md](AGENTS.md) and [ASSET_MAP.md](ASSET_MAP.md).
 - To run the browser checks, use Node.js 20+ with Playwright and Chromium available. In a clean checkout run `npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium` and `node scripts/check-guide.cjs`. Optionally set `MMX_BROWSER` to an installed Chromium-based browser executable. The test serves a local copy and uses a temporary browser profile.
-- The test checks all 261 saved values, current and older backups, invalid files, canceled restores, offline reopens, images, tips and two-column layout at 320, 375 and 1280 CSS pixels.
+- The test checks the 261 controls, saved checkmarks, offline reopens, all 27 illustrated secrets, tips and two-column layouts at 320, 360, 375, 390, 412 and 1280 CSS pixels.
 - Pushes to main run the GitHub Pages workflow, which validates the artwork before deployment. Review the deployed guide after publishing.
 
 ## Gameplay references

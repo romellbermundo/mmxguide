@@ -12,31 +12,15 @@ async function run(){
  const context=await browser.newContext({viewport:{width:375,height:812}}),p=await context.newPage(),errors=[];
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
  const url='http://127.0.0.1:'+server.address().port+'/mmxguide/';
- await p.goto(url);await p.waitForFunction(()=>document.querySelector('#offline-note').textContent==='Ready offline');
+ await p.goto(url);
  await p.evaluate(()=>navigator.serviceWorker.ready);
  const game=i=>p.locator('[data-select-game="x'+i+'"]').click();
  const boss=p.locator('.game-panel:not([hidden]) .boss-clear').first(),item=p.locator('.game-panel:not([hidden]) .collect-toggle').first();
  for(let i=1;i<=8;i++){await game(i);await boss.click();await item.click()}
- const download=p.waitForEvent('download');await p.locator('.transfer summary').first().click();await p.locator('#backup-out').click();
- const data=JSON.parse(fs.readFileSync(await (await download).path(),'utf8'));
- const flatten=()=>Object.values(data.records).flatMap(Object.values);
- assert.equal(flatten().length,261);assert.equal(flatten().filter(Boolean).length,16);
- const restore=async obj=>p.locator('#backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(obj))});
- await item.click();await boss.click();
- await restore({...data,records:{}});await p.getByText(/Invalid or incompatible/).waitFor();
- p.once('dialog',d=>d.dismiss());await restore(data);await p.getByText(/Restore canceled/).waitFor();
- assert.equal(await item.getAttribute('aria-pressed'),'false');
- const apply=async obj=>{p.once('dialog',d=>d.accept());await Promise.all([p.waitForEvent('load'),restore(obj)]);assert.equal(await item.getAttribute('aria-pressed'),'true')};
- await apply(data);
- const legacy=structuredClone(data);
- for(const [g,keys] of [[3,['godkarmachine-o-inary','press-disposer','doppler-octopus']],[7,['bulldozer-mechaniloid']]])for(const key of keys)delete legacy.records['mmxguide-x'+g+'-bosses-v1'][key];
- for(let i=1;i<=8;i++)for(const g of [6,7])legacy.records['mmxguide-x'+g+'-collected-v1']['x'+g+'-safe-'+i]=5;
- await item.click();await apply(legacy);
- const all=structuredClone(data);
- for(const entry of Object.values(all.records))for(const key of Object.keys(entry))entry[key]=true;
- await apply(all);
- assert.equal(await p.locator('[aria-pressed="true"]').count(),261);
- await apply(data);
+ assert.equal(await p.locator('.boss-clear,.collect-toggle').count(),261);
+ assert.equal(await p.locator('[aria-pressed="true"]').count(),16);
+ assert.equal(await p.locator('.transfer,#backup-file,#offline-note').count(),0);
+ assert.equal(await p.locator('.cheat .cheat-art').count(),27);
  await context.setOffline(true);
  await p.goto(url+'index.html?offline=1#x3');await p.reload();assert.equal(await p.locator('[aria-current="page"]').innerText(),'X3');
  const reopened=await context.newPage();
@@ -86,6 +70,16 @@ async function run(){
    return misses;
  });
  assert.deepEqual(missed,[],'Tap edges at '+width+' on X'+i+': '+JSON.stringify(missed));
+ const secrets=p.locator('.game-panel:not([hidden]) .cheats');
+ const invalidSecrets=await secrets.locator('.cheat').evaluateAll(cards=>cards.filter(card=>{
+   const img=card.querySelector('img'),title=card.querySelector('strong');
+   return !img || !img.naturalWidth || img.width!==img.naturalWidth || img.height!==img.naturalHeight ||
+     img.getBoundingClientRect().right>title.getBoundingClientRect().left || card.scrollWidth>card.clientWidth;
+ }).map(card=>card.innerText));
+ assert.deepEqual(invalidSecrets,[],'Secret art X'+i+' at '+width);
+ if(process.env.MMX_PREVIEW && (width===320 || width===375 || width===1280)){
+   await secrets.screenshot({path:process.env.MMX_PREVIEW+'/secrets-x'+i+'-'+width+'.png'});
+ }
  const portraitErrors=await p.locator('.game-panel:not([hidden]) .boss-art').evaluateAll(images=>images.filter(img=>{
    const css=getComputedStyle(img);
    return css.borderRadius!=='3px'||css.boxShadow==='none'||css.width!=='28px'||css.height!=='31px'||css.objectFit!=='contain';
@@ -112,7 +106,7 @@ async function run(){
    }
    assert.equal(await boss.getAttribute('aria-pressed'),'true');
  }
- assert.deepEqual(errors,[]);console.log('PASS: 261 controls, export, restore, cancel, invalid and legacy backups, offline navigation, images, tips and two columns for X1–X8 at 320/360/375/390/412/1280.');
+ assert.deepEqual(errors,[]);console.log('PASS: 261 controls, saved marks, 27 illustrated secrets, offline navigation, images, tips and two columns for X1–X8 at 320/360/375/390/412/1280.');
  }finally{await browser.close()}
 }
 server.listen(0,'127.0.0.1',()=>run().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()));

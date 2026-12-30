@@ -70,6 +70,15 @@ if len(icons) != html.count('class="collect-toggle"') or len(icons) != 155:
     errors.append("Every collectible must have a native-size image")
 for icon in set(icons):
     validate_png(icon, (22, 24))
+secrets = re.findall(r'<div class="cheat"><img class="cheat-art" src="\./([a-z0-9-]+)\.png" width="(\d+)" height="(\d+)"', html)
+if len(secrets) != 27 or len(secrets) != html.count('class="cheat"'):
+    errors.append("Every cheat and secret needs an illustration")
+for name, width, height in secrets:
+    size = (int(width), int(height))
+    if size not in ((28, 31), (22, 24)):
+        errors.append(f"Unexpected secret art dimensions: {name}")
+    validate_png(name, size)
+
 portrait_counts = {"x2": 14, "x3": 17, "x4": 13, "x5": 13, "x6": 12, "x7": 11, "x8": 11}
 for game in ("x1", *portrait_counts):
     panel = html.split(f'class="game-panel" data-game="{game}"')[-1].split('class="game-panel"')[0]
@@ -140,4 +149,4 @@ for filename in sorted(required - cached):
 if errors:
     print("Artwork QA failed:\n" + "\n".join(" - " + e for e in errors))
     sys.exit(1)
-print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 17 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 11 X7 bosses, 11 X8 bosses, 155 collectible icons, 16 pickups each in X1 and X2; native PNG dimensions, 8 banner bindings, app icons and offline coverage verified.")
+print("Artwork QA passed: 15 X1 bosses, 14 X2 bosses, 17 X3 bosses, 13 X4 bosses, 13 X5 bosses, 12 X6 bosses, 11 X7 bosses, 11 X8 bosses, 155 collectible icons, 27 illustrated secrets, 16 pickups each in X1 and X2; native PNG dimensions, 8 banner bindings, app icons and offline coverage verified.")
