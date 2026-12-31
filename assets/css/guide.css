@@ -1,0 +1,177 @@
+:root{color-scheme:dark;--bg:#091425;--panel:#12243a;--line:#2b4863;--text:#edf6ff;--muted:#abc0d4;--cyan:#83e9f0;--gold:#f3d087}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#173c57 0%,var(--bg) 65%);color:var(--text);font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:820px;margin:auto;padding:10px 10px 14px}header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:1.2rem;letter-spacing:.06em;margin:0}h1 b{color:var(--cyan)}.subtitle{font-size:.67rem;color:var(--muted);margin:2px 0 0}.tag{color:var(--cyan);font-size:.65rem;border:1px solid #377b8a;border-radius:20px;padding:4px 8px;white-space:nowrap}.tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:9px 0}.tab{padding:6px 0;background:#102238;color:#8198ad;border:1px solid var(--line);border-radius:6px;font-size:.72rem;font-weight:750}.tab[aria-current=page]{background:#21677b;border-color:#74d4e3;color:#fff}.tab:disabled{opacity:.55}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:9px 0 5px}h2{font-size:.76rem;letter-spacing:.055em;margin:0;color:#d8f6fb}.section-head small{font-size:.64rem;color:var(--muted)}.cheats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.cheat,.boss,.part{background:linear-gradient(135deg,#172c43,#102137);border:1px solid var(--line);border-radius:8px;min-width:0}.cheat{padding:7px 8px}.cheat strong,.part strong{display:block;color:var(--cyan);font-size:.72rem}.cheat span,.part span{display:block;color:#d7e4f1;font-size:.69rem;margin-top:2px}.cheat code{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.04em}.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.boss{display:flex;align-items:center;gap:6px;padding:6px}.number{display:grid;place-items:center;flex:0 0 21px;height:22px;border:1px solid #367b95;background:#214c62;border-radius:5px;color:#c6fbff;font-size:.7rem;font-weight:800}.boss strong{display:block;font-size:.72rem}.boss span{display:block;font-size:.65rem;color:var(--muted);margin-top:2px}.boss em{color:var(--gold);font-style:normal}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.part{padding:7px 8px}.part span{font-size:.68rem}.part small{display:block;color:var(--muted);font-size:.65rem;margin-top:3px}.footnote{font-size:.64rem;color:var(--muted);margin:8px 0 0}footer{text-align:center;font-size:.62rem;color:#829bb2;margin-top:9px}a{color:var(--cyan)}@media(min-width:650px){.wrap{padding:16px}.route{grid-template-columns:repeat(4,minmax(0,1fr))}.items{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:340px){.wrap{padding:7px}.tabs{gap:2px}.tab{font-size:.65rem}.boss{gap:4px;padding:5px 4px}.boss strong{font-size:.67rem}.boss span{font-size:.61rem}.part,.cheat{padding:6px}.cheat code{font-size:.7rem}}@media(max-height:740px){.wrap{padding-top:6px}.tabs{margin:6px 0}.section-head{margin:6px 0 4px}.cheat,.part{padding:5px 7px}.boss{padding:5px}.footnote{margin-top:5px}footer{margin-top:5px}}.part{position:relative;padding-left:46px;min-height:58px}.cheat{position:relative;padding-left:45px;min-height:55px}
+@media(max-width:380px){.boss{gap:3px}.boss .number{flex-basis:17px;height:19px}.boss strong{font-size:.65rem}.part{padding-left:41px}}.route{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.stage{min-width:0;background:linear-gradient(135deg,#172c43,#102137);border:1px solid var(--line);border-radius:8px;padding:7px}.stage-top{display:flex;align-items:center;gap:7px}.stage-info{min-width:0}.stage-name{display:flex;align-items:baseline;gap:5px}.stage-name strong{font-size:.75rem;line-height:1.15}.stage-no{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.6rem;color:var(--cyan);font-weight:800}.stage-info p{font-size:.66rem;color:var(--muted);margin:4px 0 0}.stage-info em{font-style:normal;color:var(--gold)}.field-label{font-size:.57rem;letter-spacing:.035em;color:#a4c9d7}.stage-loot{border-top:1px solid var(--line);margin-top:7px;padding-top:5px;display:grid;gap:5px}.loot{display:flex;gap:6px;align-items:center;min-width:0}.loot b{display:block;font-size:.65rem;color:var(--cyan)}.loot small{display:block;color:var(--muted);font-size:.61rem;line-height:1.25;margin-top:2px}@media(min-width:650px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{padding:10px}.stage-name strong{font-size:.85rem}}@media(max-width:380px){.stage{padding:5px}.stage-top{gap:4px}.stage-name{gap:3px}.stage-name strong{font-size:.68rem}.stage-info p{font-size:.61rem}.loot{gap:4px}}
+/* v1.4: compact retro-futuristic mission console */
+:root{--bg:#071321;--line:#3b6d93;--cyan:#8cf0ff;--muted:#b4cce2}
+body{background:radial-gradient(ellipse at 50% 0%,#164263 0%,#0b2239 38%,#071321 100%);min-height:100vh}
+header{padding:8px 2px 5px;border-bottom:1px solid #326284;position:relative}
+header:after{content:"";position:absolute;bottom:-1px;left:0;width:30%;height:2px;background:linear-gradient(90deg,#72e8ff,transparent)}
+h1{letter-spacing:.11em;text-shadow:0 0 16px #1b87b477}
+.tag{background:#0c3449;box-shadow:inset 0 0 9px #166c8366}
+.tab[aria-current=page]{background:linear-gradient(160deg,#23829d,#13516d);box-shadow:inset 0 1px #86eaff,0 0 12px #1b9cb03b}
+.section-head h2{color:#d6f7ff;text-shadow:0 0 8px #2f8fb955}
+.route{gap:7px}
+.stage{position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(140deg,#1e4262 0%,#16334f 60%,#112941 100%);border:1px solid #4d86a9;box-shadow:inset 0 1px 0 #82c3e22a,0 2px 8px #0003}
+.stage:nth-child(even){background:linear-gradient(140deg,#293b63 0%,#202f52 60%,#192745 100%);border-color:#627ca9}
+.stage:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#73dafa8c,transparent 85%);pointer-events:none}
+.stage:nth-child(even):before{background:linear-gradient(90deg,#a0b9ff8c,transparent 85%)}
+.stage-top{position:relative;z-index:1}
+.stage-loot{border-top-color:#86b3d044}
+.cheats{margin-top:6px}
+.cheat{background:linear-gradient(140deg,#20364f,#152b45);border:1px solid #4a7499;box-shadow:inset 0 1px #9ecaff1a;min-height:65px}
+.cheat:nth-child(even){background:linear-gradient(140deg,#273550,#1b2945)}
+.cheat{padding-left:43px}
+.footnote{margin-top:10px}
+@media(max-width:380px){.stage{padding:6px}}
+
+/* v1.5 compact mission dashboard: retain legibility on small phones */
+.wrap{padding:6px 8px 9px}
+header{padding:3px 1px 4px}
+h1{font-size:1.08rem}.subtitle{font-size:.62rem;margin:1px 0}
+.tag{font-size:.6rem;padding:3px 7px}
+.tabs{margin:5px 0;gap:3px}.tab{padding:4px 0;font-size:.67rem}
+.section-head{margin:6px 0 4px}h2{font-size:.72rem}.section-head small{font-size:.59rem}
+.route{gap:4px}
+.stage{padding:5px 6px;border-radius:7px}
+.stage-top{gap:5px}
+.stage-name{gap:4px}.stage-name strong{font-size:.7rem}.stage-no{font-size:.57rem}
+.stage-info p{margin:2px 0 0;font-size:.63rem;line-height:1.2}.field-label{font-size:.53rem}
+.stage-loot{margin-top:4px;padding-top:4px;gap:3px}
+.loot{gap:5px}
+.loot b{font-size:.62rem}.loot small{font-size:.58rem;line-height:1.17;margin-top:1px}
+.cheats{gap:4px;margin-top:4px}.cheat{min-height:50px;padding:5px 5px 5px 35px}
+.cheat strong{font-size:.65rem}.cheat span{font-size:.61rem}.cheat code{font-size:.7rem}
+.footnote{margin-top:6px;font-size:.6rem;line-height:1.2}footer{margin-top:5px;font-size:.58rem}
+@media(max-width:380px){.wrap{padding:5px}.stage{padding:4px}.stage-top{gap:3px}.stage-name strong{font-size:.66rem}.stage-info p{font-size:.6rem}.loot{gap:3px}.loot b{font-size:.6rem}.loot small{font-size:.56rem}}
+@media(min-width:650px){.wrap{padding:12px}.stage{padding:8px}.stage-name strong{font-size:.79rem}.stage-info p{font-size:.7rem}.loot small{font-size:.66rem}}
+/* Alternate by ROW: each pair of cards shares the same panel tone. */
+.route>.stage:nth-child(4n+1),.route>.stage:nth-child(4n+2){background:linear-gradient(140deg,#1e4262 0%,#16334f 60%,#112941 100%);border-color:#4d86a9}
+.route>.stage:nth-child(4n+3),.route>.stage:nth-child(4n+4){background:linear-gradient(140deg,#293b63 0%,#202f52 60%,#192745 100%);border-color:#627ca9}
+.route>.stage:nth-child(4n+1):before,.route>.stage:nth-child(4n+2):before{background:linear-gradient(90deg,#73dafa8c,transparent 85%)}
+.route>.stage:nth-child(4n+3):before,.route>.stage:nth-child(4n+4):before{background:linear-gradient(90deg,#a0b9ff8c,transparent 85%)}
+/* v1.6.1: vertical boss progression in two columns (1-4 left, 5-8 right). */
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;align-items:stretch}
+.route>.stage:nth-child(odd),.route>.stage:nth-child(even){background:linear-gradient(140deg,#1e4262 0%,#16334f 60%,#112941 100%);border-color:#4d86a9}
+.route>.stage:nth-child(2),.route>.stage:nth-child(4),.route>.stage:nth-child(6),.route>.stage:nth-child(8){background:linear-gradient(140deg,#293b63 0%,#202f52 60%,#192745 100%);border-color:#627ca9}
+.route>.stage:nth-child(odd):before{background:linear-gradient(90deg,#73dafa8c,transparent 85%)}
+.route>.stage:nth-child(even):before{background:linear-gradient(90deg,#a0b9ff8c,transparent 85%)}
+/* Collectible icons toggle to a checked square without shifting the compact cards. */
+.loot .collect-toggle{appearance:none;display:grid;place-items:center;position:relative;flex:0 0 24px;width:24px;height:26px;padding:0;margin:0;border:1px solid #78b6d7;border-radius:4px;background:#0a1c31;cursor:pointer;touch-action:manipulation;color:#c9fbff}
+.collect-toggle .collect-check{display:none;font-size:17px;line-height:1;font-weight:900}
+.collect-toggle[aria-pressed="true"]{background:linear-gradient(145deg,#177b9b,#145071);border-color:#9df6ff;box-shadow:inset 0 0 0 1px #d2ffff55}
+.collect-toggle[aria-pressed="true"] .collect-check{display:block}
+.collect-toggle:focus-visible{outline:2px solid #f3d087;outline-offset:2px}
+@media(max-width:380px){.loot .collect-toggle{flex-basis:24px;width:24px;height:26px}}
+.collect-toggle[aria-pressed="true"] .collect-check{display:grid;place-items:center;position:absolute;inset:0;z-index:2;color:#fff;font-size:19px;font-weight:900;line-height:1;text-shadow:0 1px 3px #00283e,1px 0 2px #00283e,-1px 0 2px #00283e;pointer-events:none}
+.collect-toggle[aria-pressed="true"]{background:#0a1c31;border-color:#9df6ff;box-shadow:inset 0 0 0 1px #d2ffff55}
+.game-panel[hidden]{display:none}.x2-placeholder,.x2-item-placeholder{display:grid;place-items:center;background:#0a2035;border:1px dashed #5b9fba;color:#8ab9d2;font-weight:800;font-family:monospace}.x2-placeholder{flex:0 0 28px;width:28px;height:31px;border-radius:5px;font-size:17px}.x2-item-placeholder{width:22px;height:24px;font-size:14px;border-radius:3px}.collect-toggle[aria-pressed="true"] .x2-item-placeholder{opacity:.8}
+
+/* Artwork contract v2.2: images have native dimensions; frames never resize or crop them. */
+.game-panel .boss-art{
+ display:block;flex:none;width:28px;height:31px;min-width:28px;max-width:28px;
+ object-fit:contain;image-rendering:pixelated;border:0;border-radius:3px;
+ background:#0a1c31;box-shadow:0 0 0 1px #78b6d7;
+}
+.game-panel .item-art{
+ display:block;flex:none;width:22px;height:24px;min-width:22px;max-width:22px;
+ object-fit:contain;image-rendering:pixelated;border:0;border-radius:2px;
+ pointer-events:none;
+}
+.game-panel[data-game="x1"] .collect-toggle{
+ width:24px;height:26px;min-width:24px;max-width:24px;
+ display:grid;place-items:center;overflow:hidden;
+}
+.game-panel .collect-toggle[aria-pressed="true"] .item-art{
+ opacity:.78;filter:saturate(.8);
+}
+.game-panel .cheat-art{
+ display:block;object-fit:contain;border-radius:3px;background:#0a1c31;
+ box-shadow:0 0 0 1px #78b6d7;justify-self:center;
+}
+@media(min-width:650px){
+ .game-panel .boss-art{flex:none;width:28px;height:31px}
+}
+
+/* X1 fortress encounters: same compact card grid, without artwork yet. */
+.fortress-tip{display:block;color:var(--muted);font-size:.58rem;line-height:1.25;margin-top:3px}
+.fortress-stage .stage-info{min-width:0}
+.fortress-stage .fortress-placeholder{flex-shrink:0}
+
+/* Tap a Maverick portrait to mark the stage cleared; never obscure its art. */
+.boss-clear{position:relative;flex:0 0 30px;width:30px;height:33px;padding:0;border:0;border-radius:5px;background:transparent;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.boss-clear .boss-art,.boss-clear .boss-badge,.boss-clear .x2-placeholder{pointer-events:none}
+.boss-clear[aria-pressed="true"]::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:#27c98e;color:#052019;font-size:12px;font-weight:900;line-height:15px;box-shadow:0 0 0 2px #102137;animation:clear-pop .2s ease-out}
+.boss-clear[aria-pressed="true"] .boss-art,.boss-clear[aria-pressed="true"] .boss-badge,.boss-clear[aria-pressed="true"] .x2-placeholder{filter:saturate(.65);opacity:.7}
+.boss-clear:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@keyframes clear-pop{from{transform:scale(.5)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.boss-clear[aria-pressed="true"]::after{animation:none}}
+
+/* X1 reference: preserve compact SNES-sized portrait frames while displaying
+   higher-resolution artwork at its natural proportions (never stretch). */
+.game-panel[data-game="x1"] .boss-clear{flex:0 0 30px;width:30px;height:34px;overflow:visible}
+.game-panel .boss-clear .boss-art{width:28px;height:31px;object-fit:contain;image-rendering:auto}
+.game-panel[data-game="x1"] .boss-clear:active .boss-art{transform:scale(.94)}
+.game-panel[data-game="x1"] .boss-clear[aria-pressed="true"] .boss-art{transition:opacity .2s ease,filter .2s ease}
+@media(prefers-reduced-motion:reduce){.game-panel .boss-clear .boss-art{transition:none}}
+
+/* Compact illustrated boss badges for X2–X8: character silhouettes, not official game portraits. */
+.game-panel .boss-clear .boss-badge{display:block;width:28px;height:31px;border:1px solid #6abbd7;border-radius:4px;object-fit:cover;background:#0a1c31}
+.game-panel .boss-clear{height:34px}
+.game-panel .collect-toggle .x2-item-placeholder{border-style:solid;font-family:system-ui;font-size:15px;background:linear-gradient(145deg,#153d55,#0b1b35);color:#b8f3ff}
+
+.game-panel .cheats{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:8px}
+.game-panel .cheats .cheat{
+ display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;align-content:start;
+ gap:6px 9px;padding:10px;line-height:1.5;min-height:0;
+}
+.game-panel .cheats .cheat strong{font-size:.85rem}
+.game-panel .cheats .cheat span{grid-column:1/-1;font-size:.8rem;margin-top:0}
+
+#save-note{font-size:.8rem;color:var(--gold)}
+
+.game-panel>.section-head:first-child{flex-wrap:wrap;gap:4px}
+.game-panel>.section-head:first-child small{font-size:.7rem;line-height:1.4}
+.extra-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px;margin-top:6px}
+.area-name{font-size:.72rem;color:var(--cyan)}
+.stage-note{color:var(--muted);font-size:.75rem;line-height:1.45;margin:6px 0}
+.game-panel .stage-loot .loot small{font-size:.73rem;line-height:1.35}
+.game-panel .stage-loot{gap:7px;padding-top:7px;margin-top:6px}
+.game-panel .stage-loot .loot{align-items:start}
+@media(max-width:540px){
+.game-panel>.route:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:5px}
+.game-panel .stage-loot .loot small{font-size:.68rem;line-height:1.35}
+.stage-info,.loot>div{min-width:0;overflow-wrap:anywhere}
+}
+
+.game-panel .fortress-stage .fortress-tip{display:block;font-size:.73rem;line-height:1.4;color:#d0e3f2;margin-top:6px}
+.fortress-stage .stage-info{min-width:0;overflow-wrap:anywhere}
+@media(max-width:540px){.game-panel .fortress-stage .fortress-tip{font-size:.69rem}}
+
+.fight-tip{grid-column:1/-1;margin-top:4px;font-size:.78rem;line-height:1.45}
+.fight-tip summary{cursor:pointer;font-weight:700;padding:4px 0}
+.fight-tip summary:hover,.fight-tip[open] summary{text-decoration:underline}
+.fight-tip p{margin:2px 0 6px}
+
+/* Keep strategy controls beside the weapon. The expanded text gets the card width. */
+.stage-info.has-tip{display:grid;grid-template-columns:minmax(0,auto) 26px;align-items:center;column-gap:4px}
+.has-tip .stage-name{grid-column:1/-1}
+.has-tip p{margin:0}
+/* Use the surrounding gap for touch without moving the weapon text. */
+.tip-key::after{content:"";position:absolute;inset:-4px}
+.tip-key{position:relative;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;border-radius:4px}
+.tip-key::before{content:"?";display:grid;place-items:center;box-sizing:border-box;width:16.8px;height:16.8px;border:1px solid #8ec7ff;border-radius:3px;background:linear-gradient(#87c6ff,#519eea);box-shadow:inset 0 1px #ffffff30;color:#061c40;font:800 13px/1 system-ui,sans-serif}
+.tip-key:hover::before{border-color:var(--cyan);filter:brightness(1.1)}
+.tip-key:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.tip-key[aria-expanded="true"]::before{content:"−";color:#061c40;background:#95d4ff;border-color:#b2e1ff}
+.strategy{margin:5px 0 0;padding:6px 8px;background:#091a30;border-left:2px solid #74cadd;border-radius:3px;color:#eaf5ff;font-size:.78rem;line-height:1.4}
+
+/* Game header. Keep the wordmark sharp at every card width. */
+.masthead{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3.95;box-sizing:border-box;padding:0 0 0 2%;border:1px solid #477899;border-radius:9px;background:#040f2c}
+.masthead .scene{position:absolute;inset:0 0 0 20%;z-index:-2}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.scene img[hidden]{display:none}
+.masthead::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#05112f 0%,#071a40 16%,#061535e6 29%,#05122f9c 38%,transparent 54%),linear-gradient(0deg,#030e2855,transparent 17%)}
+.masthead::after{bottom:0;height:2px;width:57%;background:linear-gradient(90deg,#1680d1,#8afaff 34%,transparent)}
+.masthead h1{width:43%;text-shadow:none;line-height:0}
+.wordmark{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 2px #030b22)}
+.masthead .tag{position:absolute;right:0;bottom:0;background:#03122bed;color:#effcff;font:900 italic clamp(10px,2.6vw,16px)/1 system-ui,sans-serif;letter-spacing:.06em;border:0;border-radius:0;padding:.36em .58em .38em 1.1em;clip-path:polygon(.6em 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 1px #73d9ff}

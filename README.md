@@ -1,6 +1,6 @@
 # ⚡ Mega Man X Field Guide
 
-[![Mega Man X on the highway](./.github/readme/banner.webp)](./banner-x1.webp)
+[![Mega Man X on the highway](./.github/readme/banner.webp)](./assets/banners/x1.webp)
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 ## Using the guide
 
-Each game has a separate illustrated header and uses an unofficial [vector adaptation](./mega-man-x.svg) of the PlayStation-era Mega Man X lettering with the installment number removed. Mega Man X belongs to Capcom. Each illustration is composed for a 1296 × 432 horizontal banner in the guide. The eight AI-generated fan illustrations are inspired by the games and are unofficial. The offline cache includes all eight WebP banners.
+Each game has a separate illustrated header and uses an unofficial [vector adaptation](./assets/branding/mega-man-x.svg) of the PlayStation-era Mega Man X lettering with the installment number removed. Mega Man X belongs to Capcom. Each illustration is composed for a 1296 × 432 horizontal banner in the guide. The eight AI-generated fan illustrations are inspired by the games and are unofficial. The offline cache includes all eight WebP banners.
 
 Choose X1 through X8 at the top. Bookmark a game directly, for example [X3](https://romellbermundo.github.io/mmxguide/#x3). Read down the left column, then the right. Each card puts weapon advice first and stage pickups below it. Tap the blue **?** beside a weapon to reveal that boss’s strategy. Tap the minus button to close it. The second section covers late and alternate encounters. **Cheats & secrets** lists the relevant platform or difficulty.
 
@@ -28,6 +28,20 @@ Tap a portrait to mark a boss defeated or an item icon to mark a pickup. Tap aga
 
 Each entry pairs a portrait or item icon with its instructions. The guide caches these images for offline use along with the stage cards. Optional checkmarks stay in this browser on this device. Clearing site data removes them.
 
+## Repository layout
+
+| Folder | Contents |
+| --- | --- |
+| [assets/portraits](./assets/portraits/) | Boss portraits by game, for example [X1](./assets/portraits/x1/) and [X6](./assets/portraits/x6/) |
+| [assets/banners](./assets/banners/) | One wide illustration per game |
+| [assets/items](./assets/items/) and [assets/secrets](./assets/secrets/) | Collectibles and illustrated tips |
+| [assets/branding](./assets/branding/) and [assets/icons](./assets/icons/) | Logo and app icons |
+| [assets/css](./assets/css/) and [assets/js](./assets/js/) | Styles and guide behavior |
+| [scripts](./scripts/) | Validation, browser checks and Pages packaging |
+| [archive](./archive/) | Retired PNG logo and sprite sheet |
+
+Use lowercase names with hyphens. Keep the game number in the portrait folder, for example [x1/chill-penguin.png](./assets/portraits/x1/chill-penguin.png). The page, web manifest and service worker stay at the site root so existing bookmarks and offline scope keep working.
+
 ## Development and publishing
 
 The site is static HTML, CSS and JavaScript. No build is needed. Run `python3 -m http.server 8000` from the repository and open [localhost](http://localhost:8000/). Service workers need HTTPS or localhost. The manifest defines the installable app. Update the asset list and cache version in `sw.js` when shipping changes.
@@ -35,7 +49,7 @@ The site is static HTML, CSS and JavaScript. No build is needed. Run `python3 -m
 - Run `python3 scripts/validate_artwork.py` before publishing. For artwork work, follow [AGENTS.md](AGENTS.md) and [ASSET_MAP.md](ASSET_MAP.md).
 - To run the browser checks, use Node.js 20+ with Playwright and Chromium available. In a clean checkout run `npm install --no-save --package-lock=false playwright`, then `npx playwright install chromium` and `node scripts/check-guide.cjs`. Optionally set `MMX_BROWSER` to an installed Chromium-based browser executable. The test serves a local copy and uses a temporary browser profile.
 - The test checks the 261 controls, saved checkmarks, offline reopens, all 27 illustrated secrets, tips and two-column layouts at 320, 360, 375, 390, 412 and 1280 CSS pixels.
-- Pushes to main run the GitHub Pages workflow, which validates the artwork before deployment. Review the deployed guide after publishing.
+- Pushes to main run the GitHub Pages workflow, which validates the artwork before deployment. The Pages package also includes copies at historical image URLs listed in [legacy-paths.json](./scripts/legacy-paths.json). Keep these aliases out of the offline cache. Review the deployed guide after publishing.
 
 ## Gameplay references
 

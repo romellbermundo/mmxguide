@@ -1,22 +1,33 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{
- const name=new URL(req.url,'http://localhost').pathname.split('/').pop()||'index.html';
- if(!/^[a-z0-9.-]+$/i.test(name)||!fs.existsSync(path.join(root,name))||!fs.statSync(path.join(root,name)).isFile()){res.writeHead(404);return res.end()}
- res.setHeader('Content-Type',({js:'text/javascript',png:'image/png',svg:'image/svg+xml',webp:'image/webp',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
+ const pathname=new URL(req.url,'http://localhost').pathname;
+ const name=pathname.slice('/mmxguide/'.length)||'index.html';
+ if(!pathname.startsWith('/mmxguide/') || !/^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.[a-z]+$/.test(name) ||
+    !fs.existsSync(path.join(root,name)) || !fs.statSync(path.join(root,name)).isFile()){
+   res.writeHead(404);return res.end();
+ }
+ res.setHeader('Content-Type',({css:'text/css',js:'text/javascript',png:'image/png',svg:'image/svg+xml',webp:'image/webp',webmanifest:'application/manifest+json',html:'text/html; charset=utf-8'})[name.split('.').pop()]||'text/plain');
  res.end(fs.readFileSync(path.join(root,name)));
 });
 async function run(){
  const browser=await chromium.launch(process.env.MMX_BROWSER?{executablePath:process.env.MMX_BROWSER}:{});
  try{
  const context=await browser.newContext({viewport:{width:375,height:812}}),p=await context.newPage(),errors=[];
+ p.on('response',r=>{if(r.status()>=400) errors.push(r.status()+' '+r.url())});
  p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(8000);
  const url='http://127.0.0.1:'+server.address().port+'/mmxguide/';
  await p.goto(url);
  const initial=await p.evaluate(()=>performance.getEntriesByType('resource').map(r=>new URL(r.name).pathname));
  assert.equal(initial.filter(n=>n.endsWith('.webp')).length,1,'Only one banner on first visit');
- assert.ok(!initial.some(n=>/\/x[2-8]-.*\.png$/.test(n)),'No hidden boss images at startup');
+ assert.ok(!initial.some(n=>/\/portraits\/x[2-8]\/.*\.png$/.test(n)),'No hidden boss images at startup');
  await p.evaluate(()=>navigator.serviceWorker.ready);
+ const cached=await p.evaluate(async()=> {
+   const cache=await caches.open((await caches.keys()).find(k=>k.startsWith('mmxguide-offline-')));
+   return (await cache.keys()).map(req=>new URL(req.url).pathname).sort();
+ });
+ const assets=JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const assets = (\[[\s\S]*?\]);/)[1]);
+ assert.deepEqual(cached,assets.map(src=>new URL(src,url).pathname).sort());
  await p.waitForFunction(()=>!!navigator.serviceWorker.controller);
  const toggleAll=()=>p.locator('.boss-clear,.collect-toggle').evaluateAll(nodes=>nodes.forEach(n=>n.click()));
  await toggleAll();
@@ -42,7 +53,7 @@ async function run(){
  await reopened.close();
  await p.goto(url+'?offline=1#x1');
  const logoPath=await p.locator('.wordmark image').getAttribute('href');
- assert.equal(logoPath,'./mega-man-x.svg');
+ assert.equal(logoPath,'./assets/branding/mega-man-x.svg');
  await p.evaluate(async src=>{
    const img=new Image();
    img.src=src;
@@ -59,7 +70,7 @@ async function run(){
  const banner=p.locator('header img:visible');
  assert.equal(await banner.count(),1);
  assert.equal(await banner.getAttribute('data-banner'),'x'+i);
- assert.equal(await banner.getAttribute('src'),'./banner-x'+i+'.webp');
+ assert.equal(await banner.getAttribute('src'),'./assets/banners/x'+i+'.webp');
  await banner.evaluate(el=>el.decode());
  await p.locator('.game-panel:not([hidden]) img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
  assert.equal(await banner.evaluate(el=>el.naturalWidth),1296);

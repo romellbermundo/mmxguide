@@ -25,12 +25,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate artwork before publishing
         run: python3 scripts/validate_artwork.py
+      - name: Package guide and legacy image URLs
+        run: python3 scripts/package_pages.py "$RUNNER_TEMP/mmxguide"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: ${{ runner.temp }}/mmxguide
       - name: Wait for uploaded Pages artifact to become available
         run: sleep 20
       - name: Deploy to GitHub Pages
