@@ -1,5 +1,7 @@
 # ⚡ Mega Man X Field Guide
 
+[![Mega Man X on the highway](./.github/readme/banner.webp)](./banner-x1.webp)
+
 <div align="center">
 
 **YOUR MISSION. YOUR ROUTE. YOUR POCKET GUIDE.**
